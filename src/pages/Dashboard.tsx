@@ -73,7 +73,7 @@ export function Dashboard({
       )}
 
       {stats && <p className="text-xs text-slate-400 mb-6">
-        Still available uses current allowances and imported credits. Completed means the 50% usage target was met.
+        Still available uses current allowances, imported credits and manual entries. Completed means the 50% usage target was met.
         {stats.unknownAvailabilityCount > 0 ? ' Chase travel credit is excluded until its reset date is set.' : ''}
       </p>}
 

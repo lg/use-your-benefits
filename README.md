@@ -41,6 +41,7 @@ Amounts below reflect the policies as of December 2026. The app uses dated defin
 |---------|--------------|-----------------|---------------------|
 | Lodging | $600 | Twice-yearly ($300 each) | No |
 | Airbnb Experiences | $250 after an Airbnb Luxe booking | Annual | No |
+| Uber Cash | $200 | Monthly ($15/mo, $35 in December) | No |
 | Uber One | $120 | Annual | No |
 | Airline Fee | $200 | Annual | Yes |
 | CLEAR Plus | $219 from July 1, 2026 | Annual, previously $209 | No |
@@ -70,11 +71,11 @@ Amounts below reflect the policies as of December 2026. The app uses dated defin
 - **Still available** adds the unused allowances in active periods. Expired allowances and future periods contribute zero. Amounts are based on imported credits, so missing history can overstate availability.
 - **Completed** means at least 50% of a period's allowance was used. Any unused dollars remain available until the period ends.
 - **Airline Fee** can show an inferred airline from a reimbursement's description or a same-amount airline charge in the preceding 14 days. Detection uses only the selected year's credits and leaves conflicting evidence unresolved. The hint does not confirm the selection in your Amex account.
-- **Uber Cash** is excluded from all calculations. **DoorDash** and **Lyft** usage cannot currently be read from a card statement.
+- **Uber Cash**, **DoorDash** and **Lyft** usage does not appear on card statements. Type the amount used each month in the **Manual entries** tab of the Transactions popup, which also shows when each benefit was last updated. Enter 0 for a month with no usage. Past months left blank are not counted. An AI agent with connectors to these services, or to the email account that gets their receipts, can fill these out for you.
 - **Airbnb Experiences** requires a prepaid Airbnb Luxe booking through Amex Travel each year. It stays out of the totals until a credit is received in the selected year.
 - **Annual fees** carry the latest known fee forward until a new one is added to `annualFeeByYear`.
 - **Global Entry/TSA PreCheck** retains its four-year eligibility cycle across years, while a reimbursement contributes to used value only in the year received. A covered cycle does not add another annual allowance. Amex's current limits are $120 for Global Entry or up to $85 for TSA PreCheck. Eligibility depends on having the earlier credit in imported history.
-- Set the **Travel credit reset date** shown by Chase in the Travel benefit card. Until that date is provided, the summary shows a `+` and leaves the unknown travel allowance out of Still available.
+- Set the **Travel credit reset date** shown by Chase in the Travel benefit card. Until that date is provided, the summary shows a `+` and leaves the unknown travel allowance out of Still available. Once the date passes, it moves forward a year the next time the app opens.
 - Chase's **Manage benefits** menu has a **2025 benefit rollout** setting. The default is October 26 for existing cardholders who applied before June 23, 2025. Select June 23 for the new-card rollout.
 
 ### Updating policy history

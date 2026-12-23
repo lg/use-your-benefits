@@ -6,10 +6,7 @@ import { Tooltip } from './Tooltip';
 interface ProgressBarProps {
   segments: ProgressSegment[];
   segmentsCount: number;
-  isUnsupported?: boolean;
 }
-
-const UNSUPPORTED_BENEFIT_LABEL = 'Unsupported at this time';
 
 const segmentClass = (segment: ProgressSegment) => {
   if (segment.status === 'unavailable') return 'progress-segment unavailable';
@@ -64,11 +61,10 @@ const buildTooltipContent = (segment: ProgressSegment): ReactNode => {
 function ProgressBarComponent({
   segments,
   segmentsCount,
-  isUnsupported = false,
 }: ProgressBarProps) {
   return (
     <div className="progress-bar">
-      <div className={`flex gap-1${isUnsupported ? ' progress-bar-segments-obscured' : ''}`}>
+      <div className="flex gap-1">
         {Array.from({ length: segmentsCount }).map((_, index) => {
           const segment = segments[index];
 
@@ -77,43 +73,30 @@ function ProgressBarComponent({
               key={index}
               className={`flex-1 relative ${segment ? segmentClass(segment) : 'bg-slate-700'}`}
             >
-              {isUnsupported ? (
+              <Tooltip content={segment ? buildTooltipContent(segment) : `Segment ${index + 1}`}>
                 <div className="w-full h-full" />
-              ) : (
-                <Tooltip content={segment ? buildTooltipContent(segment) : `Segment ${index + 1}`}>
-                  <div className="w-full h-full" />
-                </Tooltip>
-              )}
+              </Tooltip>
               {segment && segment.isCurrent && segment.timeProgress !== undefined && segment.daysLeft !== undefined ? (
                 <div
                   className="progress-time-marker absolute -top-1 -bottom-1 w-1 bg-white border border-slate-800 rounded-sm"
                   style={{ left: `${segment.timeProgress}%` }}
                 >
-                  {isUnsupported ? (
+                  <Tooltip
+                    content={
+                      <div>
+                        <div>{Math.round(segment.timeProgress)}% of period elapsed</div>
+                        <div>{segment.daysLeft} days left in period</div>
+                      </div>
+                    }
+                  >
                     <div className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-3" />
-                  ) : (
-                    <Tooltip
-                      content={
-                        <div>
-                          <div>{Math.round(segment.timeProgress)}% of period elapsed</div>
-                          <div>{segment.daysLeft} days left in period</div>
-                        </div>
-                      }
-                    >
-                      <div className="absolute inset-y-0 left-1/2 -translate-x-1/2 w-3" />
-                    </Tooltip>
-                  )}
+                  </Tooltip>
                 </div>
               ) : null}
             </div>
           );
         })}
       </div>
-      {isUnsupported ? (
-        <div className="progress-bar-overlay">
-          <span className="progress-bar-overlay-label">{UNSUPPORTED_BENEFIT_LABEL}</span>
-        </div>
-      ) : null}
     </div>
   );
 }

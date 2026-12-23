@@ -76,21 +76,22 @@ function mergeBenefit(
 ): Benefit {
   const resolvedUserState = userState ?? getDefaultUserState(definition);
   
-  // Derive transactions from card-level storage
-  const derivedTransactions = deriveBenefitTransactions(
-    definition.id,
-    definition.cardId,
-    allDefinitions
-  );
+  const manualUsage = getUserBenefitsData().manualUsage?.[definition.id];
+  const derivedTransactions = definition.manualEntry
+    ? Object.entries(manualUsage?.amounts ?? {}).map(([month, amount]) => ({
+        date: `${month}-01T00:00:00.000Z`, description: 'Entered manually', amount,
+      }))
+    : deriveBenefitTransactions(definition.id, definition.cardId, allDefinitions);
   
   // Derive auto-enrollment: if benefit requires enrollment and has any transactions,
   // it's auto-enrolled based on the earliest credit date
   let autoEnrolledAt: string | undefined;
   let enrolled = resolvedUserState.enrolled;
   
-  if (definition.enrollmentRequired && derivedTransactions.length > 0) {
+  const credits = derivedTransactions.filter(t => t.amount > 0);
+  if (definition.enrollmentRequired && credits.length > 0) {
     // Find the earliest transaction date
-    const sortedDates = derivedTransactions
+    const sortedDates = credits
       .map(t => new Date(t.date))
       .sort((a, b) => a.getTime() - b.getTime());
     autoEnrolledAt = sortedDates[0].toISOString();
@@ -116,6 +117,7 @@ function mergeBenefit(
     inferredAirline: definition.id === 'amex-airline-fee'
       ? inferAirlineSelection(derivedTransactions, getCardTransactions(definition.cardId)?.transactions ?? [], year ?? new Date().getUTCFullYear())
       : undefined,
+    manualUpdatedAt: manualUsage?.updatedAt,
     currentUsed: snapshot.currentUsed,
     creditAmount: snapshot.creditAmount,
     annualValue: snapshot.annualValue,

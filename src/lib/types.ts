@@ -80,8 +80,7 @@ export interface BenefitDefinition {
   creditAmount: number;
   resetFrequency: ResetFrequency;
   enrollmentRequired: boolean;
-  unsupported?: boolean;
-  excludeFromTotals?: boolean;
+  manualEntry?: boolean; // Usage is typed in by month because statements do not show it
   requiresUnlock?: boolean; // Not counted in a year until a credit is received
   resetBasis?: 'calendar' | 'anniversary';
   policies?: BenefitPolicy[];
@@ -103,6 +102,7 @@ export type Benefit = BenefitDefinition &
     availableNow?: number | null;
     availabilityNote?: string;
     inferredAirline?: InferredAirline;
+    manualUpdatedAt?: string;
   };
 
 
@@ -118,11 +118,17 @@ export interface CardTransactionStore {
   matchedByBenefit?: Record<string, StoredTransaction[]>;
 }
 
+export interface ManualUsage {
+  amounts: Record<string, number>; // Keyed by month, YYYY-MM
+  updatedAt: string;
+}
+
 export interface UserBenefitsData {
   benefits: Record<string, BenefitUserState>;
   importNotes?: Record<string, string>;
   cardTransactions?: Record<string, CardTransactionStore>;
   cardSettings?: Record<string, CardSettings>;
+  manualUsage?: Record<string, ManualUsage>;
 }
 
 

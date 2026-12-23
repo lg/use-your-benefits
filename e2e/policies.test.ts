@@ -116,3 +116,13 @@ test('opens on the new year in January 2027 and keeps earlier years', async ({ p
   await airbnb.locator('.progress-segment').hover({ position: { x: 200, y: 12 } });
   await expect(page.getByRole('tooltip')).toContainText('Not counted until a credit is received this year.');
 });
+
+test('moves a passed travel reset date forward when the app opens', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2027-10-02T12:00:00Z'));
+  await page.goto('/');
+  await page.evaluate(() => localStorage.setItem('use-your-benefits', JSON.stringify({
+    benefits: { 'csr-travel-credit': { enrolled: false, ignored: false, annualResetDate: '2027-10-01' } }
+  })));
+  await page.reload();
+  await expect(page.getByLabel('Travel credit reset date')).toHaveValue('2028-10-01');
+});

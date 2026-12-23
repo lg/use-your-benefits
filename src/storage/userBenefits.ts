@@ -7,6 +7,7 @@ import type {
   StoredTransaction,
   UserBenefitsData,
 } from '@lib/types';
+import { nextResetDate } from '@lib/benefitPeriods';
 
 const STORAGE_KEY = 'use-your-benefits';
 
@@ -40,6 +41,7 @@ function parseStoredData(stored: string | null): UserBenefitsData {
       importNotes: parsed.importNotes ?? {},
       cardTransactions: parsed.cardTransactions ?? {},
       cardSettings: parsed.cardSettings ?? {},
+      manualUsage: parsed.manualUsage ?? {},
     };
   } catch {
     return getDefaultData();
@@ -102,6 +104,16 @@ export function updateCardSettings(cardId: string, settings: CardSettings): void
   saveUserBenefitsData(data);
 }
 
+/** Save the amount used in a month (YYYY-MM), or clear it when the amount is undefined. */
+export function updateManualUsage(benefitId: string, month: string, amount: number | undefined): void {
+  const data = getUserBenefitsData();
+  const amounts = { ...data.manualUsage?.[benefitId]?.amounts };
+  if (amount === undefined) delete amounts[month];
+  else amounts[month] = amount;
+  data.manualUsage = { ...data.manualUsage, [benefitId]: { amounts, updatedAt: new Date().toISOString() } };
+  saveUserBenefitsData(data);
+}
+
 // ===== Benefit State =====
 
 export function getDefaultUserState(benefit: BenefitDefinition): BenefitUserState {
@@ -123,6 +135,15 @@ export function updateUserState(
   saveUserBenefitsData(data);
 
   return updated;
+}
+
+/** Move saved reset dates forward once they pass. Runs when the app opens so it never changes a date being typed. */
+export function advanceResetDates(): void {
+  for (const [id, { annualResetDate }] of Object.entries(getUserBenefitsData().benefits)) {
+    if (!annualResetDate) continue;
+    const next = nextResetDate(annualResetDate);
+    if (next !== annualResetDate) updateUserState(id, { annualResetDate: next });
+  }
 }
 
 // ===== Import Notes =====

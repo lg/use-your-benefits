@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import data from '../../public/benefits.json';
-import { buildBenefitUsageSnapshot } from './benefitPeriods';
+import { buildBenefitUsageSnapshot, nextResetDate } from './benefitPeriods';
 import { calculateStats, getAnnualFee } from './utils';
 import { getMatchedCredits } from '../services/benefitMatcher';
 import type { Benefit, BenefitDefinition, CardSettings, StoredTransaction } from './types';
@@ -108,14 +108,24 @@ describe('availability and the 50% target', () => {
     expect(calculateStats([result, hotel], 2026, today).availableValue).toBe(340);
   });
 
-  it('excludes Uber Cash from every summary measure and its own usage calculation', () => {
-    const included = benefit('amex-resy-credit');
-    const uber = benefit('amex-uber-cash', [credit('2026-01-01', 15)]);
-    expect(calculateStats([included, uber], 2026, today)).toEqual(calculateStats([included], 2026, today));
-    expect(uber.currentUsed).toBe(0);
-    expect(uber.annualValue).toBe(0);
-    expect(uber.availableNow).toBe(0);
-    expect(uber.periods?.every(period => period.status === 'unavailable')).toBe(true);
+  it('counts manually entered months and leaves blank past months out', () => {
+    const uber = benefit('amex-uber-cash', [credit('2026-01-01', 15), credit('2026-02-01', 0)]);
+    expect(uber.currentUsed).toBe(15);
+    expect(uber.annualValue).toBe(200);
+    expect(uber.periods?.slice(0, 3).map(period => period.status)).toEqual(['completed', 'missed', 'unavailable']);
+    expect(uber.periods?.[2].unavailableReason).toBe('No amount entered for this month.');
+  });
+
+  it('treats a blank current month as fully available for manual benefits', () => {
+    const december = new Date('2026-12-23T12:00:00Z');
+    expect(snapshot('amex-uber-cash', [], december).availableNow).toBe(35);
+    expect(snapshot('amex-uber-cash', [credit('2026-12-01', 20)], december).availableNow).toBe(15);
+  });
+
+  it('leaves blank months of a past year out for manual benefits', () => {
+    const periods = snapshot('csr-lyft', [credit('2025-04-01', 10)], today, 2025).periods;
+    expect(periods.filter(period => period.status === 'completed')).toHaveLength(1);
+    expect(periods.filter(period => period.status === 'missed')).toHaveLength(0);
   });
 
   it('does not report historical or future-year amounts as still available', () => {
@@ -195,6 +205,14 @@ describe('Chase policy dates and account settings', () => {
     const lyft = snapshot('csr-lyft', [], today, 2025);
     expect(lyft.creditAmount).toBe(90);
     expect(lyft.periods.slice(0, 3).every(period => period.status === 'unavailable')).toBe(true);
+  });
+
+  it('moves a reset date forward only once it arrives', () => {
+    expect(nextResetDate('2027-10-01', today)).toBe('2027-10-01');
+    expect(nextResetDate('2026-09-06', today)).toBe('2027-09-06');
+    expect(nextResetDate('2023-10-01', today)).toBe('2026-10-01');
+    expect(nextResetDate('2024-02-29', today)).toBe('2027-02-28');
+    expect(nextResetDate('', today)).toBe('');
   });
 
   it('does not guess travel availability when the anniversary is unknown', () => {

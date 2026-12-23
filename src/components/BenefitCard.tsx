@@ -15,7 +15,7 @@ interface BenefitCardProps {
 }
 
 function BenefitCardComponent({ benefit, onToggleEnrollment }: BenefitCardProps) {
-  const { selectedYear, onAnnualResetDateChange } = useBenefits();
+  const { selectedYear, onAnnualResetDateChange, onOpenManualEntries } = useBenefits();
 
   // Use pre-computed values from benefit object
   const segments = useMemo(() => buildProgressSegments(benefit), [benefit]);
@@ -23,8 +23,7 @@ function BenefitCardComponent({ benefit, onToggleEnrollment }: BenefitCardProps)
 
   const currentYear = new Date().getUTCFullYear();
   const isCurrentYear = selectedYear === currentYear;
-  const footerNote = benefit.excludeFromTotals ? 'Excluded from all calculations'
-    : isCurrentYear && benefit.availableNow === null ? benefit.availabilityNote
+  const footerNote = isCurrentYear && benefit.availableNow === null ? benefit.availabilityNote
     : benefit.claimedElsewhereYear ? `Credit received in ${benefit.claimedElsewhereYear}` : undefined;
 
   const enrollmentClass = benefit.status === 'unavailable' ? 'border-l-slate-600' : benefit.enrollmentRequired
@@ -46,7 +45,7 @@ function BenefitCardComponent({ benefit, onToggleEnrollment }: BenefitCardProps)
             benefit.autoEnrolledAt ? (
               // Auto-enrolled: non-clickable badge with tooltip
               <Tooltip
-                content={`Enrolled due to credit on ${formatDate(benefit.autoEnrolledAt)}`}
+                content={benefit.manualEntry ? 'Enrolled because usage was entered' : `Enrolled due to credit on ${formatDate(benefit.autoEnrolledAt)}`}
                 inline
               >
                 <span className="badge-enrolled cursor-default">Enrolled</span>
@@ -61,28 +60,28 @@ function BenefitCardComponent({ benefit, onToggleEnrollment }: BenefitCardProps)
               </button>
             )
           ) : null}
-          {benefit.excludeFromTotals ? <span className="badge-status-unavailable">Excluded</span> : <StatusBadge status={benefit.status} />}
+          <StatusBadge status={benefit.status} />
         </div>
         <p className="col-span-2 text-slate-400 text-sm">{benefit.shortDescription}</p>
       </div>
 
       <div>
-        <div className="flex justify-between text-sm min-h-5 mb-1" aria-hidden={benefit.excludeFromTotals || undefined}>
-          {!benefit.excludeFromTotals && <>
+        <div className="flex justify-between text-sm min-h-5 mb-1">
           <span className="text-slate-400">Credits in {selectedYear}</span>
           <span className="text-slate-300">
             ${benefit.currentUsed.toFixed(0)} / ${benefit.creditAmount}
           </span>
-          </>}
         </div>
         <ProgressBar
           segments={segments}
           segmentsCount={segmentsCount}
-          isUnsupported={Boolean(benefit.unsupported)}
         />
       </div>
       <div>
         {footerNote && <p className="text-xs text-slate-400 mt-2">{footerNote}</p>}
+        {benefit.manualEntry && (
+          <button type="button" onClick={onOpenManualEntries} className="text-xs text-slate-400 underline hover:text-slate-200 mt-2">Entered manually</button>
+        )}
         {benefit.resetBasis === 'anniversary' && (
           <label className="flex flex-wrap items-center gap-2 mt-3 text-xs text-slate-400">
             Travel credit reset date

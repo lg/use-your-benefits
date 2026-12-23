@@ -6,7 +6,7 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import { BenefitsProvider } from './context/BenefitsContext';
 import * as benefitsService from './services/benefits';
 import { api } from './api/client';
-import { saveCardTransactions, getCardTransactionDateRange, updateUserState, updateCardSettings, useUserBenefitsStore } from './storage/userBenefits';
+import { saveCardTransactions, getCardTransactionDateRange, updateUserState, updateCardSettings, updateManualUsage, useUserBenefitsStore } from './storage/userBenefits';
 
 const TransactionsModal = lazy(() => import('./components/TransactionsModal/TransactionsModal').then(m => ({ default: m.TransactionsModal })));
 
@@ -24,6 +24,7 @@ function App() {
   const [error, setError] = useState<string | null>(null);
   const [updateError, setUpdateError] = useState<string | null>(null);
   const [transactionsModalOpen, setTransactionsModalOpen] = useState(false);
+  const [transactionsTab, setTransactionsTab] = useState<string | null>(null);
   const [transactionVersion, setTransactionVersion] = useState(0);
 
   const refreshBenefits = useCallback(async (year: number, signal?: AbortSignal) => {
@@ -121,6 +122,16 @@ function App() {
     await refreshBenefits(selectedYear);
   }, [selectedYear, refreshBenefits]);
 
+  const handleManualUsageChange = useCallback(async (id: string, month: string, amount: number | undefined) => {
+    updateManualUsage(id, month, amount);
+    await refreshBenefits(selectedYear);
+  }, [selectedYear, refreshBenefits]);
+
+  const handleOpenManualEntries = useCallback(() => {
+    setTransactionsTab('manual');
+    setTransactionsModalOpen(true);
+  }, []);
+
   // Build card transaction status for UI
   // transactionVersion triggers recomputation when transactions change
   const cardTransactionStatus = useMemo(() => {
@@ -158,9 +169,11 @@ function App() {
     onToggleVisibility: handleToggleVisibility,
     onAnnualResetDateChange: handleAnnualResetDateChange,
     onCardSettingsChange: handleCardSettingsChange,
+    onManualUsageChange: handleManualUsageChange,
+    onOpenManualEntries: handleOpenManualEntries,
     cardSettings: userData.cardSettings ?? {},
   }), [definitions, selectedYear, handleToggleEnrollment, handleToggleVisibility,
-    handleAnnualResetDateChange, handleCardSettingsChange, userData.cardSettings]);
+    handleAnnualResetDateChange, handleCardSettingsChange, handleManualUsageChange, handleOpenManualEntries, userData.cardSettings]);
 
   if (error) {
     return (
@@ -284,18 +297,20 @@ function App() {
               onOpenTransactions={() => setTransactionsModalOpen(true)}
             />
           </ErrorBoundary>
+          <Suspense fallback={null}>
+            <TransactionsModal
+              isOpen={transactionsModalOpen}
+              selectedTab={transactionsTab}
+              onSelectTab={setTransactionsTab}
+              cards={cards}
+              benefits={allBenefits}
+              definitions={definitions}
+              onClose={() => setTransactionsModalOpen(false)}
+              onTransactionsUpdate={handleTransactionsUpdate}
+            />
+          </Suspense>
         </BenefitsProvider>
       </main>
-
-      <Suspense fallback={null}>
-        <TransactionsModal
-          isOpen={transactionsModalOpen}
-          cards={cards}
-          definitions={definitions}
-          onClose={() => setTransactionsModalOpen(false)}
-          onTransactionsUpdate={handleTransactionsUpdate}
-        />
-      </Suspense>
     </div>
   );
 }

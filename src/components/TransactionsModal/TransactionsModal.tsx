@@ -5,16 +5,47 @@ import {
   type MouseEvent,
   type KeyboardEvent,
 } from 'react';
-import type { CreditCard, BenefitDefinition, StoredTransaction } from '@lib/types';
+import type { Benefit, CreditCard, BenefitDefinition, StoredTransaction } from '@lib/types';
 import { getCardTransactions, clearCardTransactions, getCardTransactionDateRange } from '../../storage/userBenefits';
 import { formatDateRange } from '@lib/utils';
 import { CardTransactionsTab } from './CardTransactionsTab';
+import { ManualEntriesTab } from './ManualEntriesTab';
 
 type ConfirmState = 'none' | 'confirming';
 
+const MANUAL_TAB = 'manual';
+
+const StatusIcon = ({ hasData }: { hasData: boolean }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={`shrink-0 ${hasData ? 'text-emerald-400' : 'text-slate-500'}`}
+  >
+    <circle cx="12" cy="12" r="10" />
+    {hasData && <path d="m9 12 2 2 4-4" />}
+  </svg>
+);
+
+const tabClass = (isSelected: boolean) =>
+  `flex items-center gap-2 px-4 py-2 text-left text-sm font-medium border-b-2 transition-colors ${
+    isSelected
+      ? 'border-blue-500 text-white'
+      : 'border-transparent text-slate-400 hover:text-white'
+  }`;
+
 interface TransactionsModalProps {
   isOpen: boolean;
+  selectedTab: string | null; // A card ID or MANUAL_TAB, defaults to the first card
+  onSelectTab: (tab: string) => void;
   cards: CreditCard[];
+  benefits: Benefit[];
   definitions: BenefitDefinition[];
   onClose: () => void;
   onTransactionsUpdate: (cardId: string, transactions: StoredTransaction[]) => void;
@@ -22,12 +53,15 @@ interface TransactionsModalProps {
 
 export function TransactionsModal({
   isOpen,
+  selectedTab,
+  onSelectTab,
   cards,
+  benefits,
   definitions,
   onClose,
   onTransactionsUpdate,
 }: TransactionsModalProps) {
-  const [selectedCardId, setSelectedCardId] = useState<string>(cards[0]?.id ?? '');
+  const selectedCardId = selectedTab ?? cards[0]?.id ?? '';
   const [refreshKey, setRefreshKey] = useState(0);
   const [confirmState, setConfirmState] = useState<ConfirmState>('none');
 
@@ -82,6 +116,11 @@ export function TransactionsModal({
     setConfirmState('confirming');
   }, []);
 
+  const handleSelectTab = useCallback((tab: string) => {
+    onSelectTab(tab);
+    setConfirmState('none');
+  }, [onSelectTab]);
+
   const handleCancelDelete = useCallback(() => {
     setConfirmState('none');
   }, []);
@@ -119,7 +158,7 @@ export function TransactionsModal({
         </div>
 
         {/* Card Tabs */}
-        <div className="flex gap-1 border-b border-slate-700 mb-4">
+        <div className="flex flex-col sm:flex-row gap-1 border-b border-slate-700 mb-4">
           {cards.map(card => {
             const data = cardData[card.id];
             const hasData = data?.dateRange !== null;
@@ -128,63 +167,31 @@ export function TransactionsModal({
             return (
               <button
                 key={card.id}
-                onClick={() => setSelectedCardId(card.id)}
-                className={`flex items-center gap-2 px-4 py-2 text-sm font-medium border-b-2 transition-colors ${
-                  isSelected
-                    ? 'border-blue-500 text-white'
-                    : 'border-transparent text-slate-400 hover:text-white'
-                }`}
+                onClick={() => handleSelectTab(card.id)}
+                className={tabClass(isSelected)}
               >
-                {/* Status icon */}
-                {hasData ? (
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="text-emerald-400"
-                  >
-                    <circle cx="12" cy="12" r="10" />
-                    <path d="m9 12 2 2 4-4" />
-                  </svg>
-                ) : (
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="text-slate-500"
-                  >
-                    <circle cx="12" cy="12" r="10" />
-                  </svg>
-                )}
+                <StatusIcon hasData={hasData} />
 
-                {/* Card name */}
-                <span>{card.name}</span>
-
-                {/* Date range badge */}
-                {hasData && data?.dateRange && (
-                  <span className="text-xs text-slate-500">
-                    ({formatDateRange(data.dateRange.min, data.dateRange.max)})
-                  </span>
-                )}
+                <span className="whitespace-nowrap">
+                  {card.name}
+                  {data?.dateRange && (
+                    <span className="block text-xs text-slate-500">
+                      {formatDateRange(data.dateRange.min, data.dateRange.max)}
+                    </span>
+                  )}
+                </span>
               </button>
             );
           })}
+          <button onClick={() => handleSelectTab(MANUAL_TAB)} className={tabClass(selectedCardId === MANUAL_TAB)}>
+            <StatusIcon hasData={benefits.some(benefit => benefit.manualUpdatedAt)} />
+            <span className="whitespace-nowrap">Manual entries</span>
+          </button>
         </div>
 
         {/* Tab Content */}
         <div className="min-h-0 flex-1 overflow-y-auto scrollbar-dark">
+          {selectedCardId === MANUAL_TAB && <ManualEntriesTab benefits={benefits} />}
           {selectedCard && (
             <CardTransactionsTab
               card={selectedCard}

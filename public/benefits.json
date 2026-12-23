@@ -107,7 +107,7 @@
       "creditAmount": 200,
       "resetFrequency": "monthly",
       "enrollmentRequired": false,
-      "unsupported": true,
+      "manualEntry": true,
       "policies": [
         {
           "startsOn": "2024-01-01",
@@ -132,8 +132,7 @@
             35
           ]
         }
-      ],
-      "excludeFromTotals": true
+      ]
     },
     {
       "id": "amex-uber-one",
@@ -526,7 +525,7 @@
       "creditAmount": 420,
       "resetFrequency": "monthly",
       "enrollmentRequired": true,
-      "unsupported": true,
+      "manualEntry": true,
       "policies": [
         {
           "startsOn": "2024-01-01",
@@ -580,7 +579,7 @@
       "creditAmount": 120,
       "resetFrequency": "monthly",
       "enrollmentRequired": true,
-      "unsupported": true,
+      "manualEntry": true,
       "policies": [
         {
           "startsOn": "2025-04-01",

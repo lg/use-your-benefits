@@ -132,6 +132,19 @@ function anniversaryPeriod(definition: BenefitDefinition, policies: DatedPolicy[
   return makePeriod(`${definition.id}-anniversary-${startYear}`, boundary(startYear), boundary(startYear + 1) - 1, policies, transactions, reference);
 }
 
+/** Move a reset date (YYYY-MM-DD) that has arrived or passed to its next yearly occurrence. */
+export function nextResetDate(resetDate: string, now = new Date()): string {
+  const today = now.toISOString().slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(resetDate) || resetDate > today) return resetDate;
+  const onYear = (year: number) => {
+    const [, month, day] = resetDate.split('-').map(Number);
+    const lastDay = new Date(Date.UTC(year, month, 0)).getUTCDate();
+    return new Date(Date.UTC(year, month - 1, Math.min(day, lastDay))).toISOString().slice(0, 10);
+  };
+  const year = now.getUTCFullYear();
+  return onYear(year) > today ? onYear(year) : onYear(year + 1);
+}
+
 export function buildBenefitUsageSnapshot(definition: BenefitDefinition, userState: UserStateLike, selectedYear?: number, options: SnapshotOptions = {}): BenefitUsageSnapshot {
   const now = options.now ?? new Date();
   const year = selectedYear ?? now.getUTCFullYear();
@@ -141,7 +154,7 @@ export function buildBenefitUsageSnapshot(definition: BenefitDefinition, userSta
   const policies = getPolicies(definition, options);
   const activePolicy = policyAt(policies, reference);
   const displayPolicy = activePolicy ?? policies.find(policy => policy.start > reference) ?? last(policies)!;
-  const transactions = definition.excludeFromTotals ? [] : userState.transactions ?? [];
+  const transactions = userState.transactions ?? [];
   const yearTransactions = transactions.filter(tx => Date.parse(tx.date) >= yearStart && Date.parse(tx.date) <= yearEnd);
   const currentUsed = money(yearTransactions.reduce((sum, tx) => sum + tx.amount, 0));
   const isCurrentYear = year === now.getUTCFullYear();
@@ -191,12 +204,13 @@ export function buildBenefitUsageSnapshot(definition: BenefitDefinition, userSta
       if (year < now.getUTCFullYear() && period.status === 'pending' && Date.parse(period.endDate) <= yearEnd) period.status = 'missed';
     }
   }
-  if (definition.excludeFromTotals) {
+  if (definition.manualEntry) {
+    // A past month with nothing entered is unknown, which is different from an entered $0.
     for (const period of periods) {
-      period.status = 'unavailable';
-      period.isCurrent = false;
-      period.availableNow = 0;
-      period.unavailableReason = 'Excluded from all calculations. Usage is not recorded in the card statement.';
+      if (period.status === 'missed' && !period.transactions?.length) {
+        period.status = 'unavailable';
+        period.unavailableReason = 'No amount entered for this month.';
+      }
     }
   }
 
@@ -223,8 +237,8 @@ export function buildBenefitUsageSnapshot(definition: BenefitDefinition, userSta
   else if (!activePolicy && displayPolicy.start > reference) shortDescription = `Starts ${dateLabel(displayPolicy.start)}`;
   return {
     periods, currentUsed, status, yearTransactions, claimedElsewhereYear, creditAmount,
-    annualValue: definition.excludeFromTotals || locked ? 0 : annualValue,
-    availableNow: definition.excludeFromTotals || !isCurrentYear ? 0 : unknownAvailability ? null
+    annualValue: locked ? 0 : annualValue,
+    availableNow: !isCurrentYear ? 0 : unknownAvailability ? null
       : money(periods.reduce((sum, period) => sum + (period.availableNow ?? 0), 0)),
     availabilityNote, shortDescription, resetFrequency: displayPolicy.resetFrequency,
     effectiveStartDate: periods[0].startDate, effectiveEndDate: last(periods)!.endDate,

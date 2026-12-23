@@ -29,7 +29,7 @@ test.describe('Dashboard', () => {
   });
 
   test('shows all benefits', async ({ page }) => {
-    await expect(page.getByRole('heading', { name: 'Uber Cash' })).toBeVisible();
+    await expect(page.locator('.benefit-card').getByRole('heading', { name: 'Uber Cash' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Saks Fifth Avenue' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Airline Fee' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Global Entry/TSA PreCheck' }).first()).toBeVisible();
@@ -44,30 +44,13 @@ test.describe('Benefit Cards', () => {
   });
 
   test('displays benefit name and description', async ({ page }) => {
-    await expect(page.getByRole('heading', { name: 'Uber Cash' })).toBeVisible();
+    await expect(page.locator('.benefit-card').getByRole('heading', { name: 'Uber Cash' })).toBeVisible();
     await expect(page.getByText('$200 annually ($15 monthly + $20 in December)')).toBeVisible();
-  });
-
-  test('shows excluded Uber Cash without calculated usage', async ({ page }) => {
-    const uberCard = page.locator('.benefit-card', { hasText: 'Uber Cash' });
-    await expect(uberCard.getByText('Excluded from all calculations')).toBeVisible();
-    await expect(uberCard.getByText(/\$\d+ \/ \$200/)).toHaveCount(0);
   });
 
   test('shows status badge', async ({ page }) => {
     await expect(page.getByText('Pending').first()).toBeVisible();
   });
-
-  test('shows unsupported overlay for configured unsupported benefits', async ({ page }) => {
-    const uberCashCard = page.locator('.benefit-card', { hasText: 'Uber Cash' });
-    const doorDashCard = page.locator('.benefit-card', { hasText: 'DoorDash' });
-    const lyftCard = page.locator('.benefit-card', { hasText: 'Lyft' });
-
-    await expect(uberCashCard.getByText('Unsupported at this time')).toBeVisible();
-    await expect(doorDashCard.getByText('Unsupported at this time')).toBeVisible();
-    await expect(lyftCard.getByText('Unsupported at this time')).toBeVisible();
-  });
-
 });
 
 test.describe('Enrollment Toggle', () => {
@@ -171,64 +154,6 @@ test.describe('Transaction-based Progress', () => {
     await expect(uberCard.locator('.progress-segment.current')).toHaveCount(1);
   });
 
-  test('Uber Cash remains excluded even when a matching transaction is imported', async ({ page }) => {
-    await page.evaluate(() => {
-      const userData = {
-        benefits: {
-          'amex-uber-cash': {
-            enrolled: true,
-            ignored: false
-          }
-        },
-        cardTransactions: {
-          'amex-platinum': {
-            transactions: [
-              { date: '2026-01-15T00:00:00.000Z', description: 'Platinum Uber Cash Credit', amount: -17 }
-            ],
-            importedAt: new Date().toISOString()
-          }
-        }
-      };
-      localStorage.setItem('use-your-benefits', JSON.stringify(userData));
-    });
-    await page.reload();
-
-    const uberCard = page.locator('.benefit-card', { hasText: 'Uber Cash' });
-    await expect(uberCard.locator('.progress-segment.completed')).toHaveCount(0);
-    await expect(uberCard.locator('.progress-segment.unavailable')).toHaveCount(12);
-    await expect(uberCard.locator('.progress-bar-segments-obscured')).toHaveCount(1);
-    await expect(uberCard.getByText('Unsupported at this time')).toBeVisible();
-  });
-
-  test('unsupported benefit progress does not show hover tooltips', async ({ page }) => {
-    await page.evaluate(() => {
-      const userData = {
-        benefits: {
-          'amex-uber-cash': {
-            enrolled: true,
-            ignored: false
-          }
-        },
-        cardTransactions: {
-          'amex-platinum': {
-            transactions: [
-              { date: '2026-01-15T00:00:00.000Z', description: 'Platinum Uber Cash Credit', amount: -17 }
-            ],
-            importedAt: new Date().toISOString()
-          }
-        }
-      };
-      localStorage.setItem('use-your-benefits', JSON.stringify(userData));
-    });
-    await page.reload();
-
-    const uberCard = page.locator('.benefit-card', { hasText: 'Uber Cash' });
-    await uberCard.locator('.progress-segment').first().hover();
-    await page.waitForTimeout(150);
-
-    await expect(page.locator('body > div.fixed.z-50.bg-slate-800')).toHaveCount(0);
-  });
-
   test('benefit without transactions shows as pending segment', async ({ page }) => {
     await page.evaluate(() => {
       const userData = {
@@ -248,6 +173,67 @@ test.describe('Transaction-based Progress', () => {
     await expect(uberCard.locator('.progress-segment.completed')).toHaveCount(0);
     await expect(uberCard.locator('.progress-segment.missed')).toHaveCount(0);
     await expect(uberCard.locator('.progress-segment.partial')).toHaveCount(0);
+  });
+});
+
+test.describe('Manual Entries', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/');
+    await page.evaluate(() => localStorage.clear());
+    await page.reload();
+  });
+
+  test('saves an amount, updates the card and records the date', async ({ page }) => {
+    const row = page.locator('.manual-entry', { hasText: 'Uber Cash' });
+    const card = page.locator('.benefit-card', { hasText: 'Uber Cash' });
+    await card.getByRole('button', { name: 'Entered manually' }).click();
+    await expect(row.getByText('Never updated')).toBeVisible();
+    await expect(page.getByText('Recommended: have your AI agent fill these out')).toBeVisible();
+
+    await page.getByLabel('Uber Cash used in January 2026').fill('12.5');
+    await expect(row.getByText('Last updated Jan 15, 2026')).toBeVisible();
+    await expect(card.locator('.progress-segment.completed')).toHaveCount(1);
+    await expect(card.getByText('$13 / $200')).toBeVisible();
+
+    await page.reload();
+    await page.getByTitle('Transactions', { exact: true }).click();
+    await page.getByRole('button', { name: 'Manual entries' }).click();
+    await expect(page.getByLabel('Uber Cash used in January 2026')).toHaveValue('12.5');
+    await expect(page.locator('.manual-entry', { hasText: 'Lyft' }).getByText('Never updated')).toBeVisible();
+
+    await page.getByLabel('Uber Cash used in January 2026').fill('');
+    await expect(card.locator('.progress-segment.completed')).toHaveCount(0);
+  });
+
+  test('rejects amounts above the allowance and locks months that cannot be used', async ({ page }) => {
+    const openEntries = () => page.locator('.benefit-card', { hasText: 'Lyft' }).getByRole('button', { name: 'Entered manually' }).click();
+    await openEntries();
+    await page.getByLabel('Lyft used in January 2026').fill('11');
+    await expect(page.locator('.manual-entry', { hasText: 'Lyft' }).getByText('Never updated')).toBeVisible();
+    await expect(page.getByLabel('Lyft used in February 2026')).toBeDisabled();
+
+    await page.getByRole('button', { name: 'Close' }).last().click();
+    await page.getByRole('button', { name: '2025' }).click();
+    await openEntries();
+    await expect(page.getByLabel('Lyft used in March 2025')).toBeDisabled();
+    await expect(page.getByLabel('Lyft used in April 2025')).toBeEnabled();
+  });
+
+  test('ignores statement credits for manual benefits', async ({ page }) => {
+    await page.evaluate(() => {
+      localStorage.setItem('use-your-benefits', JSON.stringify({
+        cardTransactions: {
+          'amex-platinum': {
+            transactions: [{ date: '2026-01-15T00:00:00.000Z', description: 'Platinum Uber Cash Credit', amount: -15 }],
+            importedAt: new Date().toISOString()
+          }
+        }
+      }));
+    });
+    await page.reload();
+    const card = page.locator('.benefit-card', { hasText: 'Uber Cash' });
+    await expect(card.locator('.progress-segment.completed')).toHaveCount(0);
+    await expect(card.locator('.progress-segment.current')).toHaveCount(1);
   });
 });
 

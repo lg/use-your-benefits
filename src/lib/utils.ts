@@ -92,7 +92,7 @@ export function calculateStats(benefits: Benefit[], year?: number, now = new Dat
     ytdCompletedPeriods: 0, ytdTotalPeriods: 0, pendingCount: 0, missedCount: 0,
   };
   for (const benefit of benefits) {
-    if (benefit.excludeFromTotals || benefit.ignored) continue;
+    if (benefit.ignored) continue;
     stats.totalValue += benefit.annualValue ?? benefit.creditAmount;
     stats.usedValue += benefit.currentUsed;
     const periods: BenefitPeriod[] = benefit.periods?.length ? benefit.periods : [{

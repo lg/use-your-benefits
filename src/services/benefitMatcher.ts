@@ -48,7 +48,7 @@ const CHASE_SAPPHIRE_PATTERNS: BenefitPattern[] = [
   { pattern: /lyft/i, benefitId: 'csr-lyft' },
   { pattern: /peloton/i, benefitId: 'csr-peloton' },
   { pattern: /stubhub|viagogo/i, benefitId: 'csr-stubhub' },
-  { pattern: /global\s*entry|tsa\s*precheck|nexus/i, benefitId: 'csr-global-entry' },
+  { pattern: /global\s*entry|tsa\s*precheck|nexus|known\s*traveler/i, benefitId: 'csr-global-entry' },
 ];
 
 // Map card types to their patterns

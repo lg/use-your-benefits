@@ -26,16 +26,35 @@
       "id": "amex-hotel-credit",
       "cardId": "amex-platinum",
       "name": "Lodging",
-      "shortDescription": "$300 each half-year for prepaid FHR, Hotel Collection or Airbnb Luxe bookings",
+      "shortDescription": "$300 per half-year, 2-night min",
       "creditAmount": 600,
       "resetFrequency": "twice-yearly",
       "enrollmentRequired": false,
+      "restrictions": [
+        "Book and pay on Amex Travel",
+        "Fine Hotels + Resorts (FHR), Hotel Collection or Airbnb Luxe",
+        "2-night minimum"
+      ],
+      "hacks": [
+        {
+          "text": "Hotel Collection is often cheaper than FHR",
+          "url": "https://thepointsguy.com/credit-cards/amex-platinum-hotel-credit-strategy/"
+        },
+        {
+          "text": "FHR and Hotel Collection stays add $100 to spend there, on top of the $300",
+          "url": "https://www.americanexpress.com/en-us/travel/platinum-card-hotel-programs/"
+        },
+        {
+          "text": "Look for free third night deals and stack them with the credit",
+          "url": "https://www.americanexpress.com/en-us/travel/platinum-card-hotel-programs/"
+        }
+      ],
       "policies": [
         {
           "startsOn": "2024-01-01",
           "allowance": 200,
           "resetFrequency": "annual",
-          "description": "$200 annually for prepaid FHR or Hotel Collection bookings",
+          "description": "$200/year",
           "sourceUrls": [
             "https://global.americanexpress.com/card-benefits/terms/platinum"
           ]
@@ -44,35 +63,32 @@
           "startsOn": "2025-09-18",
           "allowance": 300,
           "resetFrequency": "twice-yearly",
-          "description": "$300 each half-year for prepaid FHR or Hotel Collection bookings",
+          "description": "$300 per half-year, 2-night min (except FHR)",
           "sourceUrls": [
             "https://global.americanexpress.com/card-benefits/terms/platinum",
             "https://www.americanexpress.com/en-us/travel/get-inspired/platinum-card-600-dollar-hotel-credit/"
           ],
-          "resetOnChange": true,
-          "note": "The Hotel Collection requires at least two consecutive nights."
+          "resetOnChange": true
         },
         {
           "startsOn": "2026-10-22",
           "allowance": 300,
           "resetFrequency": "twice-yearly",
-          "description": "$300 each half-year for prepaid FHR, Hotel Collection or Airbnb Luxe bookings",
+          "description": "$300 per half-year, 2-night min",
           "sourceUrls": [
             "https://global.americanexpress.com/card-benefits/terms/platinum",
             "https://thepointsguy.com/news/amex-platinum-airbnb-hotel-credit-changes"
-          ],
-          "note": "The Hotel Collection and Airbnb Luxe require at least two nights. Fine Hotels + Resorts also requires two nights from Jan 1, 2027."
+          ]
         },
         {
           "startsOn": "2027-01-01",
           "allowance": 300,
           "resetFrequency": "twice-yearly",
-          "description": "$300 each half-year for prepaid FHR, Hotel Collection or Airbnb Luxe bookings",
+          "description": "$300 per half-year, 2-night min",
           "sourceUrls": [
             "https://global.americanexpress.com/card-benefits/terms/platinum",
             "https://thepointsguy.com/news/amex-platinum-airbnb-hotel-credit-changes"
-          ],
-          "note": "All bookings require at least two nights."
+          ]
         }
       ]
     },
@@ -80,21 +96,30 @@
       "id": "amex-airbnb-experiences",
       "cardId": "amex-platinum",
       "name": "Airbnb Experiences",
-      "shortDescription": "$250 annually after booking a prepaid Airbnb Luxe stay",
+      "shortDescription": "$250/year, after an Airbnb Luxe stay",
       "creditAmount": 250,
       "resetFrequency": "annual",
       "enrollmentRequired": false,
+      "restrictions": [
+        "Book and prepay an Airbnb Luxe stay through Amex Travel first",
+        "Link your Airbnb account"
+      ],
+      "hacks": [
+        {
+          "text": "Use the $300 Lodging credit to help pay for the Luxe stay (2-night min)",
+          "url": "https://travelupdate.com/new-250-amex-credit-will-be-available-soon-but-is-it-even-worth-chasing/"
+        }
+      ],
       "policies": [
         {
           "startsOn": "2026-10-22",
           "allowance": 250,
           "resetFrequency": "annual",
-          "description": "$250 annually after booking a prepaid Airbnb Luxe stay",
+          "description": "$250/year, after an Airbnb Luxe stay",
           "sourceUrls": [
             "https://global.americanexpress.com/card-benefits/terms/platinum",
             "https://thepointsguy.com/news/amex-platinum-airbnb-hotel-credit-changes"
-          ],
-          "note": "Book a prepaid Airbnb Luxe stay through Amex Travel each year to unlock this credit."
+          ]
         }
       ]
     },
@@ -102,17 +127,30 @@
       "id": "amex-uber-cash",
       "cardId": "amex-platinum",
       "name": "Uber Cash",
-      "shortDescription": "$200 annually ($15 monthly + $20 in December)",
+      "shortDescription": "$15/month, $35 in December",
       "creditAmount": 200,
       "resetFrequency": "monthly",
       "enrollmentRequired": false,
       "manualEntry": true,
+      "restrictions": [
+        "U.S. rides and Uber Eats only",
+        "At checkout, switch on Uber Cash and pick an Amex card for the rest",
+        "Card added directly, not through Apple Pay or PayPal",
+        "Expires at the end of each month",
+        "Uber promos come off before this credit"
+      ],
+      "hacks": [
+        {
+          "text": "Stacks after other promos",
+          "url": "https://www.uber.com/u/amex"
+        }
+      ],
       "policies": [
         {
           "startsOn": "2024-01-01",
           "allowance": 15,
           "resetFrequency": "monthly",
-          "description": "$200 annually ($15 monthly + $20 in December)",
+          "description": "$15/month, $35 in December",
           "sourceUrls": [
             "https://global.americanexpress.com/card-benefits/terms/platinum"
           ],
@@ -137,16 +175,26 @@
       "id": "amex-uber-one",
       "cardId": "amex-platinum",
       "name": "Uber One",
-      "shortDescription": "$120 annually for Uber One",
+      "shortDescription": "$120/year",
       "creditAmount": 120,
       "resetFrequency": "annual",
       "enrollmentRequired": false,
+      "restrictions": [
+        "U.S. monthly or annual plan, charged to the Platinum",
+        "Paid by the card, not from your Uber Cash balance"
+      ],
+      "hacks": [
+        {
+          "text": "Either plan is fully covered: $9.99/month or $96/year",
+          "url": "https://upgradedpoints.com/credit-cards/reviews/american-express-platinum-card/uber-credit"
+        }
+      ],
       "policies": [
         {
           "startsOn": "2025-09-18",
           "allowance": 120,
           "resetFrequency": "annual",
-          "description": "$120 annually for Uber One",
+          "description": "$120/year",
           "sourceUrls": [
             "https://global.americanexpress.com/card-benefits/terms/platinum",
             "https://ir.americanexpress.com/news/investor-relations-news/investor-relations-news-details/2025/Theres-Nothing-Like-Platinum-American-Express-Unveils-Updated-U-S--Consumer-and-Business-Platinum-Cards-Each-with-Over-3500-in-Annual-Value/default.aspx"
@@ -158,16 +206,51 @@
       "id": "amex-airline-fee",
       "cardId": "amex-platinum",
       "name": "Airline Fee",
-      "shortDescription": "$200 annually for one selected airline",
+      "shortDescription": "$200/year, fees only, one airline",
       "creditAmount": 200,
       "resetFrequency": "annual",
       "enrollmentRequired": true,
+      "restrictions": [
+        "One airline you pick, which you can change once each January",
+        "No tickets, points or gift cards (ex. United TravelBank deposits)",
+        "Covers lounge day passes ($59 United, $79 American) and memberships",
+        "Covers seat fees (ex. Economy Plus), but not cabin upgrades (ex. Premium Economy, First)",
+        "Covers Wi-Fi if billed by the airline (United and American, not Southwest)",
+        "Covers bags, change fees and pet fees",
+        "Covers in-flight food, priority boarding and phone booking fees"
+      ],
+      "hacks": [
+        {
+          "text": "Buy United Club passes ($59) before the year ends, since they last 12 months",
+          "url": "https://www.united.com/en/us/fly/travel/airport/united-club-one-time-passes.html"
+        },
+        {
+          "text": "Southwest: fares under $109 have worked",
+          "url": "https://frequentmiler.com/amex-airline-fee-reimbursements-still-works/"
+        },
+        {
+          "text": "JetBlue: fares under $150 have worked",
+          "url": "https://frequentmiler.com/amex-airline-fee-reimbursements-still-works/"
+        },
+        {
+          "text": "Pick an airline where you still pay for bags and seats",
+          "url": "https://travel-on-points.com/top-guide-to-amex-airline-fee-credits/"
+        },
+        {
+          "text": "Amex chat has sometimes changed the airline after January",
+          "url": "https://upgradedpoints.com/credit-cards/reviews/american-express-platinum-card/incidental-airline-credit/"
+        },
+        {
+          "text": "American: cash part of a miles upgrade has worked (2019-20 reports)",
+          "url": "https://thepointsguy.com/guide/what-triggers-amex-airline-incidental-fee-credit"
+        }
+      ],
       "policies": [
         {
           "startsOn": "2024-01-01",
           "allowance": 200,
           "resetFrequency": "annual",
-          "description": "$200 annually for one selected airline",
+          "description": "$200/year, fees only, one airline",
           "sourceUrls": [
             "https://global.americanexpress.com/card-benefits/terms/platinum"
           ]
@@ -178,16 +261,29 @@
       "id": "amex-clear-plus",
       "cardId": "amex-platinum",
       "name": "CLEAR Plus",
-      "shortDescription": "$219 annually for CLEAR Plus",
+      "shortDescription": "$219/year",
       "creditAmount": 219,
       "resetFrequency": "annual",
       "enrollmentRequired": false,
+      "restrictions": [
+        "Annual CLEAR+ membership, charged to the Platinum"
+      ],
+      "hacks": [
+        {
+          "text": "Link a free Delta or United account for a lower price",
+          "url": "https://onemileatatime.com/guides/amex-clear-credits/"
+        },
+        {
+          "text": "You can pay for a friend or family member instead",
+          "url": "https://onemileatatime.com/guides/amex-clear-credits/"
+        }
+      ],
       "policies": [
         {
           "startsOn": "2024-01-01",
           "allowance": 189,
           "resetFrequency": "annual",
-          "description": "$189 annually for CLEAR Plus",
+          "description": "$189/year",
           "sourceUrls": [
             "https://thepointsguy.com/news/price-increase-clear/"
           ]
@@ -196,7 +292,7 @@
           "startsOn": "2024-08-01",
           "allowance": 199,
           "resetFrequency": "annual",
-          "description": "$199 annually for CLEAR Plus",
+          "description": "$199/year",
           "sourceUrls": [
             "https://thepointsguy.com/news/price-increase-clear/"
           ]
@@ -205,7 +301,7 @@
           "startsOn": "2025-07-01",
           "allowance": 209,
           "resetFrequency": "annual",
-          "description": "$209 annually for CLEAR Plus",
+          "description": "$209/year",
           "sourceUrls": [
             "https://www.doctorofcredit.com/clear-pricing-will-increase-to-209-credit-card-rebates-to-increase-as-well/"
           ]
@@ -214,7 +310,7 @@
           "startsOn": "2026-07-01",
           "allowance": 219,
           "resetFrequency": "annual",
-          "description": "$219 annually for CLEAR Plus",
+          "description": "$219/year",
           "sourceUrls": [
             "https://global.americanexpress.com/card-benefits/detail/clear-credit/platinum",
             "https://upgradedpoints.com/news/clear-plus-membership-price-increase-july-2026/"
@@ -226,16 +322,36 @@
       "id": "amex-resy-credit",
       "cardId": "amex-platinum",
       "name": "Resy",
-      "shortDescription": "$400 annually ($100 per quarter)",
+      "shortDescription": "$100/quarter",
       "creditAmount": 400,
       "resetFrequency": "quarterly",
       "enrollmentRequired": true,
+      "restrictions": [
+        "Enroll first",
+        "U.S. restaurants marked eligible on Resy ([map](https://useyourcredits.com/maps/resy/))",
+        "Just charge the meal to the card, no booking needed",
+        "Gift cards, delivery and catering may not count"
+      ],
+      "hacks": [
+        {
+          "text": "Split the bill so only $100 goes on the Platinum",
+          "url": "https://www.doctorofcredit.com/maximizing-the-resy-400-dining-credit-on-american-express-platinum-card/"
+        },
+        {
+          "text": "Gift cards bought in person at the restaurant often work",
+          "url": "https://www.doctorofcredit.com/maximizing-the-resy-400-dining-credit-on-american-express-platinum-card/"
+        },
+        {
+          "text": "Buy bottles of wine to take home",
+          "url": "https://www.doctorofcredit.com/maximizing-the-resy-400-dining-credit-on-american-express-platinum-card/"
+        }
+      ],
       "policies": [
         {
           "startsOn": "2025-09-18",
           "allowance": 100,
           "resetFrequency": "quarterly",
-          "description": "$400 annually ($100 per quarter)",
+          "description": "$100/quarter",
           "sourceUrls": [
             "https://global.americanexpress.com/card-benefits/terms/platinum",
             "https://ir.americanexpress.com/news/investor-relations-news/investor-relations-news-details/2025/Theres-Nothing-Like-Platinum-American-Express-Unveils-Updated-U-S--Consumer-and-Business-Platinum-Cards-Each-with-Over-3500-in-Annual-Value/default.aspx"
@@ -247,16 +363,32 @@
       "id": "amex-digital-entertainment",
       "cardId": "amex-platinum",
       "name": "Digital Entertainment",
-      "shortDescription": "$300 annually ($25 monthly)",
+      "shortDescription": "$25/month",
       "creditAmount": 300,
       "resetFrequency": "monthly",
       "enrollmentRequired": true,
+      "restrictions": [
+        "Enroll first",
+        "Disney+, ESPN, Hulu, NYT, Paramount+, Peacock, WSJ or YouTube",
+        "Bought directly from the service, no third parties",
+        "Peacock on its own only, no bundles"
+      ],
+      "hacks": [
+        {
+          "text": "Get Peacock or Paramount+ through Walmart+ and save the $25 for others",
+          "url": "https://upgradedpoints.com/credit-cards/reviews/american-express-platinum-card/digital-entertainment-credit/"
+        },
+        {
+          "text": "Combine subscriptions to reach $25, since most cost less",
+          "url": "https://upgradedpoints.com/credit-cards/reviews/american-express-platinum-card/digital-entertainment-credit/"
+        }
+      ],
       "policies": [
         {
           "startsOn": "2024-01-01",
           "allowance": 20,
           "resetFrequency": "monthly",
-          "description": "$240 annually ($20 monthly)",
+          "description": "$20/month",
           "sourceUrls": [
             "https://global.americanexpress.com/card-benefits/terms/platinum"
           ]
@@ -265,7 +397,7 @@
           "startsOn": "2025-09-18",
           "allowance": 25,
           "resetFrequency": "monthly",
-          "description": "$300 annually ($25 monthly)",
+          "description": "$25/month",
           "sourceUrls": [
             "https://global.americanexpress.com/card-benefits/terms/platinum",
             "https://ir.americanexpress.com/news/investor-relations-news/investor-relations-news-details/2025/Theres-Nothing-Like-Platinum-American-Express-Unveils-Updated-U-S--Consumer-and-Business-Platinum-Cards-Each-with-Over-3500-in-Annual-Value/default.aspx"
@@ -277,16 +409,32 @@
       "id": "amex-lululemon",
       "cardId": "amex-platinum",
       "name": "lululemon",
-      "shortDescription": "$300 annually ($75 per quarter)",
+      "shortDescription": "$75/quarter, no outlets",
       "creditAmount": 300,
       "resetFrequency": "quarterly",
       "enrollmentRequired": true,
+      "restrictions": [
+        "Enroll first",
+        "U.S. stores, website or app",
+        "No outlet mall stores or used items (Like New)",
+        "No gift cards (buying them in stores mostly stopped working in October 2026)"
+      ],
+      "hacks": [
+        {
+          "text": "Use it on sale items",
+          "url": "https://thepointsguy.com/credit-cards/top-items-to-buy-amex-platinum-lululemon-credit/"
+        },
+        {
+          "text": "Stack it with an Amex Offer for lululemon",
+          "url": "https://milestomemories.com/75-lululemon-amex-platinum-credit/"
+        }
+      ],
       "policies": [
         {
           "startsOn": "2025-09-18",
           "allowance": 75,
           "resetFrequency": "quarterly",
-          "description": "$300 annually ($75 per quarter)",
+          "description": "$75/quarter, no outlets",
           "sourceUrls": [
             "https://global.americanexpress.com/card-benefits/terms/platinum",
             "https://ir.americanexpress.com/news/investor-relations-news/investor-relations-news-details/2025/Theres-Nothing-Like-Platinum-American-Express-Unveils-Updated-U-S--Consumer-and-Business-Platinum-Cards-Each-with-Over-3500-in-Annual-Value/default.aspx"
@@ -298,20 +446,30 @@
       "id": "amex-walmart-plus",
       "cardId": "amex-platinum",
       "name": "Walmart+",
-      "shortDescription": "$12.95 monthly plus applicable taxes for Walmart+",
+      "shortDescription": "$12.95/month, monthly plan only",
       "creditAmount": 155.4,
       "resetFrequency": "monthly",
       "enrollmentRequired": false,
+      "restrictions": [
+        "Monthly plan, charged to the Platinum",
+        "Add-ons such as InHome are excluded"
+      ],
+      "hacks": [
+        {
+          "text": "Includes Peacock or Paramount+ with ads, so pick one",
+          "url": "https://www.walmart.com/plus/video-streaming"
+        }
+      ],
       "policies": [
         {
           "startsOn": "2024-01-01",
           "allowance": 12.95,
           "resetFrequency": "monthly",
-          "description": "$12.95 monthly plus applicable taxes for Walmart+",
+          "description": "$12.95/month, monthly plan only",
           "sourceUrls": [
             "https://global.americanexpress.com/card-benefits/terms/platinum"
           ],
-          "note": "Monthly membership only. Applicable taxes are also reimbursed. Annual totals exclude taxes."
+          "note": "Plus tax. Totals exclude tax."
         }
       ]
     },
@@ -319,7 +477,7 @@
       "id": "amex-saks",
       "cardId": "amex-platinum",
       "name": "Saks Fifth Avenue",
-      "shortDescription": "$50 each half-year through June 2026",
+      "shortDescription": "$50 per half-year",
       "creditAmount": 100,
       "resetFrequency": "twice-yearly",
       "enrollmentRequired": true,
@@ -328,7 +486,7 @@
           "startsOn": "2024-01-01",
           "allowance": 50,
           "resetFrequency": "twice-yearly",
-          "description": "$50 each half-year through June 2026",
+          "description": "$50 per half-year",
           "sourceUrls": [
             "https://global.americanexpress.com/card-benefits/view-all/platinum?linknav=en-US-oneAmex-axpSearchResults-2&searchresult=bonus+tracker"
           ],
@@ -340,16 +498,27 @@
       "id": "amex-oura",
       "cardId": "amex-platinum",
       "name": "Oura Ring",
-      "shortDescription": "$200 annually for an Oura Ring at ouraring.com",
+      "shortDescription": "$200/year, ring only",
       "creditAmount": 200,
       "resetFrequency": "annual",
       "enrollmentRequired": true,
+      "restrictions": [
+        "Enroll first",
+        "Ring bought at ouraring.com and shipped within the U.S.",
+        "Membership, chargers and gift cards are excluded"
+      ],
+      "hacks": [
+        {
+          "text": "Wait for a sale: Black Friday made a Ring 5 $99 after the credit",
+          "url": "https://upgradedpoints.com/news/oura-ring-5-black-friday-sale-2026/"
+        }
+      ],
       "policies": [
         {
           "startsOn": "2025-09-18",
           "allowance": 200,
           "resetFrequency": "annual",
-          "description": "$200 annually for an Oura Ring at ouraring.com",
+          "description": "$200/year, ring only",
           "sourceUrls": [
             "https://global.americanexpress.com/card-benefits/terms/platinum",
             "https://ir.americanexpress.com/news/investor-relations-news/investor-relations-news-details/2025/Theres-Nothing-Like-Platinum-American-Express-Unveils-Updated-U-S--Consumer-and-Business-Platinum-Cards-Each-with-Over-3500-in-Annual-Value/default.aspx"
@@ -361,16 +530,30 @@
       "id": "amex-equinox",
       "cardId": "amex-platinum",
       "name": "Equinox",
-      "shortDescription": "$300 annually for an eligible Equinox membership",
+      "shortDescription": "$300/year",
       "creditAmount": 300,
       "resetFrequency": "annual",
       "enrollmentRequired": true,
+      "restrictions": [
+        "Enroll first",
+        "U.S. club membership or the Equinox+ app"
+      ],
+      "hacks": [
+        {
+          "text": "Equinox+ is $40/month, so the credit covers 7.5 months",
+          "url": "https://awardwallet.com/credit-cards/amex-membership-rewards/amex-platinum-equinox-credit/"
+        },
+        {
+          "text": "The spa treatment trick has reportedly been closed",
+          "url": "https://awardwallet.com/credit-cards/amex-membership-rewards/amex-platinum-equinox-credit/"
+        }
+      ],
       "policies": [
         {
           "startsOn": "2024-01-01",
           "allowance": 300,
           "resetFrequency": "annual",
-          "description": "$300 annually for an eligible Equinox membership",
+          "description": "$300/year",
           "sourceUrls": [
             "https://global.americanexpress.com/card-benefits/terms/platinum"
           ]
@@ -381,30 +564,46 @@
       "id": "amex-global-entry",
       "cardId": "amex-platinum",
       "name": "Global Entry/TSA PreCheck",
-      "shortDescription": "$120 Global Entry or up to $85 TSA PreCheck every 4 years",
+      "shortDescription": "$120 every 4 years",
       "creditAmount": 120,
       "resetFrequency": "4-year",
       "enrollmentRequired": false,
+      "restrictions": [
+        "No NEXUS, but the Chase card covers it",
+        "One application fee every 4 years"
+      ],
+      "hacks": [
+        {
+          "text": "Choose Global Entry ($120), since it includes TSA PreCheck (up to $85 on its own)",
+          "url": "https://www.americanexpress.com/en-us/credit-cards/credit-intel/global-entry-credit-card-reimbursement/"
+        },
+        {
+          "text": "Already have it? Pay for a friend or family member",
+          "url": "https://thepointsguy.com/credit-cards/global-entry-credit-for-other-people"
+        }
+      ],
       "policies": [
         {
           "startsOn": "2024-01-01",
           "allowance": 100,
           "resetFrequency": "4-year",
-          "description": "$100 Global Entry or up to $85 TSA PreCheck",
+          "description": "$100 every 4 years",
           "sourceUrls": [
             "https://global.americanexpress.com/card-benefits/terms/platinum"
           ],
-          "tsaAllowance": 85
+          "tsaAllowance": 85,
+          "note": "Up to $85 for TSA PreCheck."
         },
         {
           "startsOn": "2024-10-01",
           "allowance": 120,
           "resetFrequency": "4-year",
-          "description": "$120 Global Entry or up to $85 TSA PreCheck every 4 years",
+          "description": "$120 every 4 years",
           "sourceUrls": [
             "https://global.americanexpress.com/card-benefits/terms/platinum"
           ],
-          "tsaAllowance": 85
+          "tsaAllowance": 85,
+          "note": "Up to $85 for TSA PreCheck."
         }
       ]
     },
@@ -412,37 +611,65 @@
       "id": "csr-travel-credit",
       "cardId": "chase-sapphire-reserve",
       "name": "Travel",
-      "shortDescription": "$300 each account anniversary year for travel",
+      "shortDescription": "$300/year",
       "creditAmount": 300,
       "resetFrequency": "annual",
       "enrollmentRequired": false,
+      "resetBasis": "anniversary",
+      "restrictions": [
+        "Anything Chase counts as travel",
+        "Resets on your account anniversary, not January 1"
+      ],
+      "hacks": [
+        {
+          "text": "Can stack with The Edit and Select Hotels on one stay",
+          "url": "https://upgradedpoints.com/news/stack-chase-sapphire-reserve-credits-hotel-2026/"
+        }
+      ],
       "policies": [
         {
           "startsOn": "2024-01-01",
           "allowance": 300,
           "resetFrequency": "annual",
-          "description": "$300 each account anniversary year for travel",
+          "description": "$300/year",
           "sourceUrls": [
             "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
           ]
         }
-      ],
-      "resetBasis": "anniversary"
+      ]
     },
     {
       "id": "csr-global-entry",
       "cardId": "chase-sapphire-reserve",
       "name": "Global Entry/TSA PreCheck",
-      "shortDescription": "Up to $120 every 4 years for Global Entry, TSA PreCheck or NEXUS",
+      "shortDescription": "$120 every 4 years",
       "creditAmount": 120,
       "resetFrequency": "4-year",
       "enrollmentRequired": false,
+      "restrictions": [
+        "Covers Global Entry, TSA PreCheck or NEXUS",
+        "One application fee every 4 years"
+      ],
+      "hacks": [
+        {
+          "text": "Choose Global Entry or NEXUS over TSA PreCheck, since both include it",
+          "url": "https://www.chase.com/personal/credit-cards/education/rewards-benefits/nexus-vs-global-entry"
+        },
+        {
+          "text": "Use this card for NEXUS, since the Amex does not cover it",
+          "url": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
+        },
+        {
+          "text": "Already have it? Pay for a friend or family member",
+          "url": "https://thepointsguy.com/credit-cards/global-entry-credit-for-other-people"
+        }
+      ],
       "policies": [
         {
           "startsOn": "2024-01-01",
           "allowance": 100,
           "resetFrequency": "4-year",
-          "description": "Up to $100 every 4 years for Global Entry, TSA PreCheck or NEXUS",
+          "description": "$100 every 4 years",
           "sourceUrls": [
             "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
           ]
@@ -451,7 +678,7 @@
           "startsOn": "2024-10-01",
           "allowance": 120,
           "resetFrequency": "4-year",
-          "description": "Up to $120 every 4 years for Global Entry, TSA PreCheck or NEXUS",
+          "description": "$120 every 4 years",
           "sourceUrls": [
             "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
           ]
@@ -462,35 +689,53 @@
       "id": "csr-edit-hotel",
       "cardId": "chase-sapphire-reserve",
       "name": "The Edit Hotel",
-      "shortDescription": "$500 annually for The Edit, up to $250 per stay",
+      "shortDescription": "$250 per stay, twice a year, 2-night min",
       "creditAmount": 500,
       "resetFrequency": "annual",
       "enrollmentRequired": false,
+      "restrictions": [
+        "The Edit hotels, prepaid through Chase Travel",
+        "2-night minimum per booking",
+        "One $250 credit per booking"
+      ],
+      "hacks": [
+        {
+          "text": "Stack with Select Hotels for $500 off one 2-night stay",
+          "url": "https://thepointsguy.com/credit-cards/stacking-chase-sapphire-reserve-hotel-credits-the-edit/",
+          "until": "2026-12-31"
+        },
+        {
+          "text": "Split 4 nights into two bookings to use both credits",
+          "url": "https://upgradedpoints.com/news/stack-chase-the-edit-credits/"
+        },
+        {
+          "text": "Traveling with others? Book two rooms and use both credits",
+          "url": "https://www.doctorofcredit.com/chase-sapphire-reserve-enhances-500-the-edit-credit-adds-one-time-250-hotel-credit/"
+        }
+      ],
       "policies": [
         {
           "startsOn": "2025-10-26",
           "allowance": 250,
           "resetFrequency": "twice-yearly",
-          "description": "$250 each half-year for The Edit",
+          "description": "$250 per half-year, 2-night min",
           "sourceUrls": [
             "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
             "https://media.chase.com/news/the-most-rewarding-cards-are-here"
           ],
           "newCardStartsOn": "2025-06-23",
           "endsOn": "2025-12-31",
-          "maxPerTransaction": 250,
-          "note": "Prepaid stays of at least two nights."
+          "maxPerTransaction": 250
         },
         {
           "startsOn": "2026-01-01",
           "allowance": 500,
           "resetFrequency": "annual",
-          "description": "$500 annually for The Edit, up to $250 per stay",
+          "description": "$250 per stay, twice a year, 2-night min",
           "sourceUrls": [
             "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
           ],
-          "maxPerTransaction": 250,
-          "note": "Prepaid stays of at least two nights. Both credits may be used in the same half-year."
+          "maxPerTransaction": 250
         }
       ]
     },
@@ -498,19 +743,37 @@
       "id": "csr-dining-exclusive-tables",
       "cardId": "chase-sapphire-reserve",
       "name": "Exclusive Tables Dining",
-      "shortDescription": "$300 annually ($150 each half-year) at eligible Exclusive Tables restaurants",
+      "shortDescription": "$150 per half-year",
       "creditAmount": 300,
       "resetFrequency": "twice-yearly",
       "enrollmentRequired": false,
+      "restrictions": [
+        "Restaurants on the Exclusive Tables list, not all of OpenTable"
+      ],
+      "hacks": [
+        {
+          "text": "No need to book through the program, just eat there",
+          "url": "https://thepointsguy.com/credit-cards/chase-sapphire-reserve-exclusive-tables-guide/"
+        },
+        {
+          "text": "Gift cards have worked, so buy one before the deadline",
+          "url": "https://thepointsguy.com/credit-cards/chase-sapphire-reserve-exclusive-tables-guide/"
+        },
+        {
+          "text": "Buy gift cards in both halves and spend $300 on one dinner",
+          "url": "https://thepointsguy.com/credit-cards/chase-sapphire-reserve-exclusive-tables-guide/"
+        }
+      ],
       "policies": [
         {
           "startsOn": "2025-10-26",
           "allowance": 150,
           "resetFrequency": "twice-yearly",
-          "description": "$300 annually ($150 each half-year) at eligible Exclusive Tables restaurants",
+          "description": "$150 per half-year",
           "sourceUrls": [
             "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
-            "https://media.chase.com/news/the-most-rewarding-cards-are-here"
+            "https://media.chase.com/news/the-most-rewarding-cards-are-here",
+            "https://www.nerdwallet.com/travel/learn/chase-dining-credit"
           ],
           "newCardStartsOn": "2025-06-23"
         }
@@ -520,17 +783,29 @@
       "id": "csr-doordash",
       "cardId": "chase-sapphire-reserve",
       "name": "DoorDash",
-      "shortDescription": "$35 monthly in DoorDash promos",
+      "shortDescription": "$35/month: $15 + two $10 non-restaurant",
       "creditAmount": 420,
       "resetFrequency": "monthly",
       "enrollmentRequired": true,
       "manualEntry": true,
+      "restrictions": [
+        "DashPass activated with this card, and pay with it",
+        "Three separate orders: one $15 and two $10 non-restaurant",
+        "Comes off the subtotal, and any unused part is lost",
+        "No gift cards"
+      ],
+      "hacks": [
+        {
+          "text": "Stacks with store deals and other DoorDash promos",
+          "url": "https://www.chase.com/digital/resources/terms-of-use/csr-doordash"
+        }
+      ],
       "policies": [
         {
           "startsOn": "2024-01-01",
           "allowance": 5,
           "resetFrequency": "monthly",
-          "description": "$5 monthly DoorDash credit",
+          "description": "$5/month",
           "sourceUrls": [
             "https://media.chase.com/news/chase-doordash-benefits"
           ]
@@ -539,7 +814,7 @@
           "startsOn": "2024-08-01",
           "allowance": 25,
           "resetFrequency": "monthly",
-          "description": "$25 monthly in DoorDash credits and grocery promos",
+          "description": "$25/month",
           "sourceUrls": [
             "https://media.chase.com/news/chase-doordash-benefits"
           ]
@@ -548,25 +823,23 @@
           "startsOn": "2025-02-01",
           "allowance": 25,
           "resetFrequency": "monthly",
-          "description": "$25 monthly in DoorDash promos",
+          "description": "$25/month",
           "sourceUrls": [
             "https://media.chase.com/news/chase-doordash-benefits",
             "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
-          ],
-          "note": "One $5 restaurant promo and two $10 non-restaurant promos. Requires DashPass activation."
+          ]
         },
         {
           "startsOn": "2026-10-01",
           "allowance": 35,
           "resetFrequency": "monthly",
-          "description": "$35 monthly in DoorDash promos",
+          "description": "$35/month: $15 + two $10 non-restaurant",
           "sourceUrls": [
             "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
             "https://www.chase.com/digital/resources/terms-of-use/csr-doordash",
             "https://thepointsparty.com/articles/chase-sapphire-reserve-doordash-15-monthly-credit"
           ],
-          "endsOn": "2029-12-31",
-          "note": "One $15 promo on any qualifying order and two $10 non-restaurant promos. Requires DashPass activation."
+          "endsOn": "2029-12-31"
         }
       ]
     },
@@ -574,20 +847,33 @@
       "id": "csr-lyft",
       "cardId": "chase-sapphire-reserve",
       "name": "Lyft",
-      "shortDescription": "$10 monthly in Lyft app credits",
+      "shortDescription": "$10/month, no Wait & Save",
       "creditAmount": 120,
       "resetFrequency": "monthly",
       "enrollmentRequired": true,
       "manualEntry": true,
+      "restrictions": [
+        "Standard, Extra Comfort, XL, Black or Black SUV rides",
+        "No Wait & Save, bikes or scooters",
+        "No Apple Pay, Google Pay or PayPal",
+        "Can't be combined with other Lyft discounts"
+      ],
+      "hacks": [
+        {
+          "text": "Remove it on a ride under $10 and save it for a bigger one",
+          "url": "https://www.lyft.com/chase"
+        }
+      ],
       "policies": [
         {
           "startsOn": "2025-04-01",
           "allowance": 10,
           "resetFrequency": "monthly",
-          "description": "$10 monthly in Lyft app credits",
+          "description": "$10/month, no Wait & Save",
           "sourceUrls": [
             "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
-            "https://www.lyft.com/blog/posts/lyft-deepens-its-partnership-with-chase"
+            "https://www.lyft.com/blog/posts/lyft-deepens-its-partnership-with-chase",
+            "https://www.lyft.com/chase"
           ],
           "endsOn": "2027-09-30"
         }
@@ -597,16 +883,26 @@
       "id": "csr-peloton",
       "cardId": "chase-sapphire-reserve",
       "name": "Peloton",
-      "shortDescription": "$120 annually ($10 monthly) for eligible Peloton memberships",
+      "shortDescription": "$10/month, membership only",
       "creditAmount": 120,
       "resetFrequency": "monthly",
       "enrollmentRequired": true,
+      "restrictions": [
+        "Activate first",
+        "Membership bought from Peloton, not an app store"
+      ],
+      "hacks": [
+        {
+          "text": "No bike needed: Strength+ is $9.99/month (iPhone only)",
+          "url": "https://upgradedpoints.com/news/sapphire-reserve-peloton-strength-plus/"
+        }
+      ],
       "policies": [
         {
           "startsOn": "2025-10-26",
           "allowance": 10,
           "resetFrequency": "monthly",
-          "description": "$120 annually ($10 monthly) for eligible Peloton memberships",
+          "description": "$10/month, membership only",
           "sourceUrls": [
             "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
             "https://media.chase.com/news/the-most-rewarding-cards-are-here"
@@ -620,19 +916,43 @@
       "id": "csr-stubhub",
       "cardId": "chase-sapphire-reserve",
       "name": "StubHub/viagogo",
-      "shortDescription": "$300 annually ($150 each half-year) at StubHub or viagogo",
+      "shortDescription": "$150 per half-year",
       "creditAmount": 300,
       "resetFrequency": "twice-yearly",
       "enrollmentRequired": true,
+      "restrictions": [
+        "Activate first",
+        "Bought directly from StubHub or viagogo",
+        "Gift cards are excluded"
+      ],
+      "hacks": [
+        {
+          "text": "Use discounted StubHub gift cards, then put the last $150 on the card",
+          "url": "https://doctorofcredit.com/maximizing-the-stubhub-300-credit-on-chase-sapphire-reserve-card"
+        },
+        {
+          "text": "Check viagogo, which sometimes has the same tickets for less",
+          "url": "https://doctorofcredit.com/maximizing-the-stubhub-300-credit-on-chase-sapphire-reserve-card"
+        },
+        {
+          "text": "Pay for venue parking",
+          "url": "https://doctorofcredit.com/maximizing-the-stubhub-300-credit-on-chase-sapphire-reserve-card"
+        },
+        {
+          "text": "Resell a ticket, minus 10-15% in fees and the risk it goes unsold",
+          "url": "https://doctorofcredit.com/maximizing-the-stubhub-300-credit-on-chase-sapphire-reserve-card"
+        }
+      ],
       "policies": [
         {
           "startsOn": "2025-10-26",
           "allowance": 150,
           "resetFrequency": "twice-yearly",
-          "description": "$300 annually ($150 each half-year) at StubHub or viagogo",
+          "description": "$150 per half-year",
           "sourceUrls": [
             "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
-            "https://media.chase.com/news/the-most-rewarding-cards-are-here"
+            "https://media.chase.com/news/the-most-rewarding-cards-are-here",
+            "https://www.chase.com/personal/credit-cards/education/rewards-benefits/how-to-use-the-$300-stubhub-credit-with-chase-sapphire-reserve"
           ],
           "newCardStartsOn": "2025-06-23",
           "endsOn": "2027-12-31"
@@ -643,21 +963,31 @@
       "id": "csr-select-hotels",
       "cardId": "chase-sapphire-reserve",
       "name": "Select Hotels",
-      "shortDescription": "$250 for select Chase Travel hotels in 2026",
+      "shortDescription": "$250, 2-night min",
       "creditAmount": 250,
       "resetFrequency": "annual",
       "enrollmentRequired": false,
+      "restrictions": [
+        "Book on Chase Travel: IHG, Montage, Pendry, Omni, Virgin, Minor or Pan Pacific",
+        "2-night minimum per booking"
+      ],
+      "hacks": [
+        {
+          "text": "Stack with The Edit for $500 off one 2-night stay",
+          "url": "https://thepointsguy.com/credit-cards/stacking-chase-sapphire-reserve-hotel-credits-the-edit/",
+          "until": "2026-12-31"
+        }
+      ],
       "policies": [
         {
           "startsOn": "2026-01-01",
           "allowance": 250,
           "resetFrequency": "annual",
-          "description": "$250 for select Chase Travel hotels in 2026",
+          "description": "$250, 2-night min",
           "sourceUrls": [
             "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
           ],
-          "endsOn": "2026-12-31",
-          "note": "Prepaid stays of at least two nights at eligible IHG, Montage, Pendry, Omni, Virgin, Minor or Pan Pacific hotels."
+          "endsOn": "2026-12-31"
         }
       ]
     }

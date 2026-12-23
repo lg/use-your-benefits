@@ -61,7 +61,7 @@ function CardHeaderComponent({ card, stats, allBenefits, selectedYear, onUpdateB
         <div className="flex items-center gap-2">
           {ignoredCount > 0 && (
             <span className="text-xs text-amber-400">
-              {ignoredCount} ignored
+              {ignoredCount} hidden
             </span>
           )}
           <div className="relative">

@@ -17,7 +17,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('Saks ends in June and explains the gray second half on hover', async ({ page }) => {
-  const saks = page.locator('.benefit-card', { hasText: 'Saks Fifth Avenue' });
+  const saks = page.locator('.benefit-card', { has: page.getByRole('heading', { name: 'Saks Fifth Avenue' }) });
   await expect(saks.getByText('$50 / $50', { exact: true })).toBeVisible();
   await expect(saks.locator('.progress-segment.completed')).toHaveCount(1);
   const discontinued = saks.locator('.progress-segment.unavailable');
@@ -29,7 +29,7 @@ test('Saks ends in June and explains the gray second half on hover', async ({ pa
 });
 
 test('CLEAR uses the new annual cap and keeps the April reimbursement', async ({ page }) => {
-  const clear = page.locator('.benefit-card', { hasText: 'CLEAR Plus' });
+  const clear = page.locator('.benefit-card', { has: page.getByRole('heading', { name: 'CLEAR Plus' }) });
   await expect(clear.getByText('Still available: $20.00', { exact: true })).toHaveCount(0);
   await clear.locator('.progress-segment').hover({ position: { x: 20, y: 12 } });
   await expect(page.getByRole('tooltip')).toContainText('Still available: $20.00');
@@ -47,9 +47,9 @@ test('infers an airline from a credited purchase only in the matching year', asy
     localStorage.setItem('use-your-benefits', JSON.stringify(data));
   });
   await page.reload();
-  const airline = page.locator('.benefit-card', { hasText: 'Airline Fee' });
+  const airline = page.locator('.benefit-card', { has: page.getByRole('heading', { name: 'Airline Fee' }) });
   await expect(airline.getByRole('heading', { name: 'Airline Fee (United Airlines)', exact: true })).toBeVisible();
-  const adjacentBar = await page.locator('.benefit-card', { hasText: 'CLEAR Plus' }).locator('.progress-bar').boundingBox();
+  const adjacentBar = await page.locator('.benefit-card', { has: page.getByRole('heading', { name: 'CLEAR Plus' }) }).locator('.progress-bar').boundingBox();
   const airlineBar = await airline.locator('.progress-bar').boundingBox();
   expect(airlineBar!.y).toBeCloseTo(adjacentBar!.y, 0);
   await airline.getByRole('heading', { name: 'Airline Fee (United Airlines)', exact: true }).hover();
@@ -59,12 +59,12 @@ test('infers an airline from a credited purchase only in the matching year', asy
 });
 
 test('shows unused dollars after the 50% target and does not count old Global Entry credits again', async ({ page }) => {
-  const resy = page.locator('.benefit-card', { hasText: 'Resy' });
+  const resy = page.locator('.benefit-card', { has: page.getByRole('heading', { name: 'Resy' }) });
   await expect(resy.locator('.badge-status-completed')).toBeVisible();
   await expect(resy.getByText('Still available: $40.00', { exact: true })).toHaveCount(0);
   await resy.locator('.progress-segment.completed').hover({ position: { x: 20, y: 12 } });
   await expect(page.getByRole('tooltip')).toContainText('Still available: $40.00');
-  const entry = page.locator('.benefit-card', { hasText: 'Global Entry/TSA PreCheck' }).first();
+  const entry = page.locator('.benefit-card', { has: page.getByRole('heading', { name: 'Global Entry/TSA PreCheck' }) }).first();
   await expect(entry.getByText('$0 / $120', { exact: true })).toBeVisible();
   await expect(entry.getByText(/Credit received in 2025/)).toBeVisible();
   await expect(page.getByText('Remaining', { exact: true })).toHaveCount(0);
@@ -73,7 +73,7 @@ test('shows unused dollars after the 50% target and does not count old Global En
 
 test('historical views show gray periods before launch', async ({ page }) => {
   await page.getByRole('button', { name: '2024', exact: true }).click();
-  const lulu = page.locator('.benefit-card', { hasText: 'lululemon' });
+  const lulu = page.locator('.benefit-card', { has: page.getByRole('heading', { name: 'lululemon' }) });
   await expect(lulu.locator('.progress-segment.unavailable')).toHaveCount(4);
   await lulu.locator('.progress-segment').first().hover();
   await expect(page.getByRole('tooltip')).toContainText('Benefit starts Sep 18, 2025');
@@ -96,7 +96,7 @@ test('Chase anniversary settings persist and remove unknown availability', async
 
 test('Chase rollout setting changes historical allowances and persists', async ({ page }) => {
   await page.getByRole('button', { name: '2025', exact: true }).click();
-  const dining = page.locator('.benefit-card', { hasText: 'Exclusive Tables Dining' });
+  const dining = page.locator('.benefit-card', { has: page.getByRole('heading', { name: 'Exclusive Tables Dining' }) });
   await expect(dining.getByText('$0 / $150', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Manage benefits' }).nth(1).click();
   await page.getByLabel('2025 benefit rollout').selectOption('new');
@@ -111,10 +111,11 @@ test('opens on the new year in January 2027 and keeps earlier years', async ({ p
   await page.reload();
   await expect(page.getByText('$895/year annual fee in 2027')).toBeVisible();
   for (const year of ['2024', '2025', '2026', '2027']) await expect(page.getByRole('button', { name: year, exact: true })).toBeVisible();
-  const airbnb = page.locator('.benefit-card', { hasText: 'Airbnb Experiences' });
+  const airbnb = page.locator('.benefit-card', { has: page.getByRole('heading', { name: 'Airbnb Experiences' }) });
   await expect(airbnb.locator('.badge-status-pending')).toBeVisible();
-  await airbnb.locator('.progress-segment').hover({ position: { x: 200, y: 12 } });
-  await expect(page.getByRole('tooltip')).toContainText('Book a prepaid Airbnb Luxe stay');
+  await airbnb.getByRole('button', { name: 'Details for Airbnb Experiences' }).click();
+  await expect(airbnb.getByText('Book and prepay an Airbnb Luxe stay through Amex Travel first')).toBeVisible();
+  await expect(page.locator('.benefit-card', { has: page.getByRole('heading', { name: 'Lodging' }) }).getByText('$300 per half-year, 2-night min')).toBeVisible();
 });
 
 test('moves a passed travel reset date forward when the app opens', async ({ page }) => {
@@ -125,4 +126,26 @@ test('moves a passed travel reset date forward when the app opens', async ({ pag
   })));
   await page.reload();
   await expect(page.getByLabel('Travel credit reset date')).toHaveValue('2028-10-01');
+});
+
+test('opens restrictions and hacks on request and drops hacks that have expired', async ({ page }) => {
+  const edit = page.locator('.benefit-card', { has: page.getByRole('heading', { name: 'The Edit Hotel' }) });
+  const details = edit.getByRole('button', { name: 'Details for The Edit Hotel' });
+  const stack = edit.getByText('Stack with Select Hotels for $500 off');
+  await expect(edit.getByRole('heading', { name: 'Restrictions' })).toHaveCount(0);
+  await details.click();
+  await expect(details).toHaveAttribute('aria-expanded', 'true');
+  await expect(edit.getByText('2-night minimum per booking')).toBeVisible();
+  await expect(stack.getByRole('link')).toHaveAttribute('href', /^https:/);
+  await details.click();
+  await expect(edit.getByRole('heading', { name: 'Hacks' })).toHaveCount(0);
+
+  await page.getByRole('button', { name: '2025', exact: true }).click();
+  await expect(details).toHaveCount(0);
+
+  await page.clock.setFixedTime(new Date('2027-01-15T12:00:00Z'));
+  await page.reload();
+  await details.click();
+  await expect(edit.getByRole('heading', { name: 'Hacks' })).toBeVisible();
+  await expect(stack).toHaveCount(0);
 });

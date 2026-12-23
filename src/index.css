@@ -38,6 +38,21 @@ body {
   @apply bg-slate-800 border border-slate-700 rounded-lg p-4 transition-all duration-200;
 }
 
+/* Shown on title hover or keyboard focus, and always on touch screens and hidden cards. */
+.benefit-hide-button {
+  @apply shrink-0 rounded p-1 text-slate-400 hover:text-white opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity;
+}
+
+.benefit-card.opacity-50 .benefit-hide-button {
+  @apply opacity-100;
+}
+
+@media (hover: none) {
+  .benefit-hide-button {
+    @apply opacity-100;
+  }
+}
+
 .benefit-card-header {
   container-type: inline-size;
 }

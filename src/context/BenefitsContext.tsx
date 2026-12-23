@@ -9,7 +9,6 @@ interface BenefitsContextValue {
   onAnnualResetDateChange: (id: string, date: string) => void;
   onCardSettingsChange: (id: string, settings: CardSettings) => void;
   onManualUsageChange: (id: string, month: string, amount: number | undefined) => void;
-  onOpenManualEntries: () => void;
   cardSettings: Record<string, CardSettings>;
 }
 

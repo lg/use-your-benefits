@@ -45,12 +45,36 @@ test.describe('Benefit Cards', () => {
 
   test('displays benefit name and description', async ({ page }) => {
     await expect(page.locator('.benefit-card').getByRole('heading', { name: 'Uber Cash' })).toBeVisible();
-    await expect(page.getByText('$200 annually ($15 monthly + $20 in December)')).toBeVisible();
+    await expect(page.getByText('$15/month, $35 in December')).toBeVisible();
   });
 
   test('shows status badge', async ({ page }) => {
     await expect(page.getByText('Pending').first()).toBeVisible();
   });
+});
+
+test('hides a benefit from its title and shows it again from the header', async ({ page }) => {
+  await page.goto('/');
+  const card = page.locator('.benefit-card', { has: page.getByRole('heading', { name: 'Equinox' }) });
+  const hide = card.getByRole('button', { name: 'Hide Equinox' });
+  await expect(hide).toHaveCSS('opacity', '0');
+  await card.getByRole('heading').hover();
+  await expect(hide).toHaveCSS('opacity', '1');
+  await hide.hover();
+  await expect(page.getByRole('tooltip')).toHaveText('Click to hide this benefit');
+  await hide.click();
+  await expect(card).toHaveCount(0);
+
+  await page.getByRole('button', { name: 'Show hidden (1)' }).click();
+  await expect(card).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Show hidden (1)' })).toBeVisible();
+  await expect(card).toHaveCount(0);
+
+  await page.getByRole('button', { name: 'Show hidden (1)' }).click();
+  await card.getByRole('button', { name: 'Show Equinox' }).click();
+  await expect(page.getByRole('button', { name: /hidden \(/ })).toHaveCount(0);
+  await expect(card).toBeVisible();
 });
 
 test.describe('Enrollment Toggle', () => {
@@ -62,7 +86,7 @@ test.describe('Enrollment Toggle', () => {
 
   test('enrollment button toggles and persists on reload', async ({ page }) => {
     // Find a benefit that requires enrollment (Airline Fee Credit does)
-    const benefitCard = page.locator('.benefit-card', { hasText: 'Airline Fee' });
+    const benefitCard = page.locator('.benefit-card', { has: page.getByRole('heading', { name: 'Airline Fee' }) });
     
     // Initially should show "Needs Enrollment" button
     const enrollButton = benefitCard.getByRole('button', { name: 'Needs Enrollment' });
@@ -76,7 +100,7 @@ test.describe('Enrollment Toggle', () => {
     
     // Reload and verify it persisted
     await page.reload();
-    const reloadedCard = page.locator('.benefit-card', { hasText: 'Airline Fee' });
+    const reloadedCard = page.locator('.benefit-card', { has: page.getByRole('heading', { name: 'Airline Fee' }) });
     await expect(reloadedCard.getByRole('button', { name: 'Enrolled' })).toBeVisible();
   });
 });
@@ -102,7 +126,7 @@ test.describe('Transaction-based Progress', () => {
     });
     await page.reload();
 
-    const uberCard = page.locator('.benefit-card', { hasText: 'Uber One' });
+    const uberCard = page.locator('.benefit-card', { has: page.getByRole('heading', { name: 'Uber One' }) });
     // Current period without transactions shows as 'current' class
     await expect(uberCard.locator('.progress-segment.current')).toHaveCount(1);
     await expect(uberCard.locator('.progress-segment.completed')).toHaveCount(0);
@@ -130,7 +154,7 @@ test.describe('Transaction-based Progress', () => {
     });
     await page.reload();
 
-    const uberCard = page.locator('.benefit-card', { hasText: 'Uber One' });
+    const uberCard = page.locator('.benefit-card', { has: page.getByRole('heading', { name: 'Uber One' }) });
     await expect(uberCard.locator('.progress-segment.completed')).toHaveCount(1);
   });
 
@@ -148,7 +172,7 @@ test.describe('Transaction-based Progress', () => {
     });
     await page.reload();
 
-    const uberCard = page.locator('.benefit-card', { hasText: 'Uber One' });
+    const uberCard = page.locator('.benefit-card', { has: page.getByRole('heading', { name: 'Uber One' }) });
     await expect(uberCard.locator('.progress-segment.completed')).toHaveCount(0);
     // Current period shows as 'current' class, not 'pending'
     await expect(uberCard.locator('.progress-segment.current')).toHaveCount(1);
@@ -169,7 +193,7 @@ test.describe('Transaction-based Progress', () => {
     });
     await page.reload();
 
-    const uberCard = page.locator('.benefit-card', { hasText: 'Uber Cash' });
+    const uberCard = page.locator('.benefit-card', { has: page.getByRole('heading', { name: 'Uber Cash' }) });
     await expect(uberCard.locator('.progress-segment.completed')).toHaveCount(0);
     await expect(uberCard.locator('.progress-segment.missed')).toHaveCount(0);
     await expect(uberCard.locator('.progress-segment.partial')).toHaveCount(0);
@@ -177,6 +201,11 @@ test.describe('Transaction-based Progress', () => {
 });
 
 test.describe('Manual Entries', () => {
+  const openEntries = async (page) => {
+    await page.getByTitle('Transactions', { exact: true }).click();
+    await page.getByRole('button', { name: 'Manual entries' }).click();
+  };
+
   test.beforeEach(async ({ page }) => {
     await page.goto('/');
     await page.evaluate(() => localStorage.clear());
@@ -185,10 +214,10 @@ test.describe('Manual Entries', () => {
 
   test('saves an amount, updates the card and records the date', async ({ page }) => {
     const row = page.locator('.manual-entry', { hasText: 'Uber Cash' });
-    const card = page.locator('.benefit-card', { hasText: 'Uber Cash' });
-    await card.getByRole('button', { name: 'Entered manually' }).click();
+    const card = page.locator('.benefit-card', { has: page.getByRole('heading', { name: 'Uber Cash' }) });
+    await openEntries(page);
     await expect(row.getByText('Never updated')).toBeVisible();
-    await expect(page.getByText('Recommended: have your AI agent fill these out')).toBeVisible();
+    await expect(page.getByText('have your AI agent fill these out')).toBeVisible();
 
     await page.getByLabel('Uber Cash used in January 2026').fill('12.5');
     await expect(row.getByText('Last updated Jan 15, 2026')).toBeVisible();
@@ -196,8 +225,7 @@ test.describe('Manual Entries', () => {
     await expect(card.getByText('$13 / $200')).toBeVisible();
 
     await page.reload();
-    await page.getByTitle('Transactions', { exact: true }).click();
-    await page.getByRole('button', { name: 'Manual entries' }).click();
+    await openEntries(page);
     await expect(page.getByLabel('Uber Cash used in January 2026')).toHaveValue('12.5');
     await expect(page.locator('.manual-entry', { hasText: 'Lyft' }).getByText('Never updated')).toBeVisible();
 
@@ -206,15 +234,14 @@ test.describe('Manual Entries', () => {
   });
 
   test('rejects amounts above the allowance and locks months that cannot be used', async ({ page }) => {
-    const openEntries = () => page.locator('.benefit-card', { hasText: 'Lyft' }).getByRole('button', { name: 'Entered manually' }).click();
-    await openEntries();
+    await openEntries(page);
     await page.getByLabel('Lyft used in January 2026').fill('11');
     await expect(page.locator('.manual-entry', { hasText: 'Lyft' }).getByText('Never updated')).toBeVisible();
     await expect(page.getByLabel('Lyft used in February 2026')).toBeDisabled();
 
     await page.getByRole('button', { name: 'Close' }).last().click();
     await page.getByRole('button', { name: '2025' }).click();
-    await openEntries();
+    await openEntries(page);
     await expect(page.getByLabel('Lyft used in March 2025')).toBeDisabled();
     await expect(page.getByLabel('Lyft used in April 2025')).toBeEnabled();
   });
@@ -231,7 +258,7 @@ test.describe('Manual Entries', () => {
       }));
     });
     await page.reload();
-    const card = page.locator('.benefit-card', { hasText: 'Uber Cash' });
+    const card = page.locator('.benefit-card', { has: page.getByRole('heading', { name: 'Uber Cash' }) });
     await expect(card.locator('.progress-segment.completed')).toHaveCount(0);
     await expect(card.locator('.progress-segment.current')).toHaveCount(1);
   });
@@ -307,7 +334,7 @@ test.describe('Past Year Segments', () => {
     await page.getByRole('button', { name: '2025', exact: true }).click();
     await page.waitForLoadState('domcontentloaded');
 
-    const saksCard = page.locator('.benefit-card', { hasText: 'Saks Fifth Avenue' });
+    const saksCard = page.locator('.benefit-card', { has: page.getByRole('heading', { name: 'Saks Fifth Avenue' }) });
     await expect(saksCard.locator('.progress-segment.completed')).toHaveCount(2);
     await expect(saksCard.locator('.progress-segment.missed')).toHaveCount(0);
     await expect(saksCard.locator('.progress-segment.pending')).toHaveCount(0);
@@ -348,7 +375,7 @@ test.describe('Past Year Segments', () => {
     await page.getByRole('button', { name: '2025', exact: true }).click();
     await page.waitForLoadState('domcontentloaded');
 
-    const entertainmentCard = page.locator('.benefit-card', { hasText: 'Digital Entertainment' });
+    const entertainmentCard = page.locator('.benefit-card', { has: page.getByRole('heading', { name: 'Digital Entertainment' }) });
     await expect(entertainmentCard.locator('.progress-segment.completed')).toHaveCount(11);
     await expect(entertainmentCard.locator('.progress-segment.missed')).toHaveCount(1);
     await expect(entertainmentCard.locator('.progress-segment.pending')).toHaveCount(0);
@@ -379,7 +406,7 @@ test.describe('Past Year Segments', () => {
     await page.getByRole('button', { name: '2026', exact: true }).click();
     await page.waitForLoadState('domcontentloaded');
 
-    const lululemonCard = page.locator('.benefit-card', { hasText: 'lululemon' });
+    const lululemonCard = page.locator('.benefit-card', { has: page.getByRole('heading', { name: 'lululemon' }) });
     await expect(lululemonCard.locator('.progress-segment.completed')).toHaveCount(1);
     await expect(lululemonCard.locator('.progress-segment.missed')).toHaveCount(0);
     await expect(lululemonCard.locator('.progress-segment.pending')).toHaveCount(3);
@@ -395,7 +422,7 @@ test.describe('4-Year Benefits (Global Entry)', () => {
 
   test('shows as pending without any transactions', async ({ page }) => {
     // No transactions for Global Entry - should show pending
-    const globalEntryCard = page.locator('.benefit-card', { hasText: 'Global Entry' }).first();
+    const globalEntryCard = page.locator('.benefit-card', { has: page.getByRole('heading', { name: 'Global Entry' }) }).first();
     await expect(globalEntryCard.locator('.progress-segment')).toHaveCount(1);
     await expect(globalEntryCard.locator('.progress-segment.current')).toHaveCount(1);
     await expect(globalEntryCard.getByText('Pending')).toBeVisible();
@@ -419,7 +446,7 @@ test.describe('4-Year Benefits (Global Entry)', () => {
     });
     await page.reload();
 
-    const globalEntryCard = page.locator('.benefit-card', { hasText: 'Global Entry' }).first();
+    const globalEntryCard = page.locator('.benefit-card', { has: page.getByRole('heading', { name: 'Global Entry' }) }).first();
     await expect(globalEntryCard.locator('.progress-segment.completed')).toHaveCount(1);
     await expect(globalEntryCard.getByText('Completed')).toBeVisible();
   });
@@ -442,7 +469,7 @@ test.describe('4-Year Benefits (Global Entry)', () => {
     });
     await page.reload();
 
-    const globalEntryCard = page.locator('.benefit-card', { hasText: 'Global Entry' }).first();
+    const globalEntryCard = page.locator('.benefit-card', { has: page.getByRole('heading', { name: 'Global Entry' }) }).first();
     const progressSegment = globalEntryCard.locator('.progress-segment');
     
     // Hover to trigger mouseenter, then move slightly to ensure position is set
@@ -486,7 +513,7 @@ test.describe('4-Year Benefits (Global Entry)', () => {
     await page.getByRole('button', { name: '2025', exact: true }).click();
     await page.waitForLoadState('domcontentloaded');
 
-    const globalEntryCard = page.locator('.benefit-card', { hasText: 'Global Entry' }).first();
+    const globalEntryCard = page.locator('.benefit-card', { has: page.getByRole('heading', { name: 'Global Entry' }) }).first();
     await expect(globalEntryCard.locator('.progress-segment.completed')).toHaveCount(1);
   });
 });

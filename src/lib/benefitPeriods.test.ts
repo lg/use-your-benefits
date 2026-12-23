@@ -250,14 +250,28 @@ describe('late 2026 and 2027 updates', () => {
     const result = snapshot('amex-hotel-credit', [credit('2026-08-01', 100)], new Date('2026-12-01T12:00:00Z'));
     expect(result.periods.map(period => period.allowance)).toEqual([300, 300]);
     expect(result.availableNow).toBe(200);
-    expect(snapshot('amex-hotel-credit', [], january).periods[0].policyNote).toBe('All bookings require at least two nights.');
+    expect(snapshot('amex-hotel-credit', [], january).shortDescription).toBe('$300 per half-year, 2-night min');
   });
 
   it('counts Airbnb Experiences as unused until a credit is received', () => {
     const unused = snapshot('amex-airbnb-experiences', [credit('2026-11-01', 100)], january);
     expect([unused.status, unused.availableNow, unused.annualValue]).toEqual(['pending', 250, 250]);
-    expect(unused.periods[0].policyNote).toContain('Book a prepaid Airbnb Luxe stay');
     expect(snapshot('amex-airbnb-experiences', [credit('2027-01-10', 100)], january).availableNow).toBe(150);
+  });
+
+  it('states the night minimum on every hotel credit and keeps card text short', () => {
+    const december = new Date('2026-12-23T12:00:00Z');
+    for (const id of ['amex-hotel-credit', 'csr-edit-hotel', 'csr-select-hotels']) expect(snapshot(id, [], december).shortDescription).toContain('2-night min');
+    for (const definition of definitions) for (const policy of definition.policies ?? []) expect(policy.description.length).toBeLessThanOrEqual(45);
+  });
+
+  it('lists short restrictions for every active benefit and a source for every hack', () => {
+    for (const { id, policies, restrictions, hacks } of definitions) {
+      if (id === 'amex-saks') continue; // Ended June 30, 2026
+      expect([id, policies?.length, (restrictions?.length ?? 0) > 0, (hacks?.length ?? 0) > 0]).toEqual([id, policies?.length, true, true]);
+      for (const text of [...restrictions!, ...hacks!.map(hack => hack.text)]) expect(text.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').length).toBeLessThanOrEqual(90);
+      for (const hack of hacks!) expect(hack.url).toStartWith('https://');
+    }
   });
 
   it('matches lodging and Airbnb Experiences credits', () => {

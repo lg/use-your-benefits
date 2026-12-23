@@ -1,7 +1,9 @@
-import { useMemo, memo } from 'react';
+import { useMemo, useState, memo } from 'react';
 import type { Benefit, BenefitStatus } from '@lib/types';
 import { ProgressBar } from './ProgressBar';
 import { Tooltip } from './Tooltip';
+import { EyeIcon } from './EyeIcon';
+import { BenefitDetails } from './BenefitDetails';
 import { useBenefits } from '../context/BenefitsContext';
 import { buildProgressSegments, formatDate } from '@lib/utils';
 
@@ -15,7 +17,9 @@ interface BenefitCardProps {
 }
 
 function BenefitCardComponent({ benefit, onToggleEnrollment }: BenefitCardProps) {
-  const { selectedYear, onAnnualResetDateChange, onOpenManualEntries } = useBenefits();
+  const { selectedYear, onAnnualResetDateChange, onToggleVisibility } = useBenefits();
+
+  const [showDetails, setShowDetails] = useState(false);
 
   // Use pre-computed values from benefit object
   const segments = useMemo(() => buildProgressSegments(benefit), [benefit]);
@@ -23,6 +27,8 @@ function BenefitCardComponent({ benefit, onToggleEnrollment }: BenefitCardProps)
 
   const currentYear = new Date().getUTCFullYear();
   const isCurrentYear = selectedYear === currentYear;
+  // Restrictions and hacks describe the current rules, so past years leave them out.
+  const hasDetails = isCurrentYear && benefit.restrictions !== undefined;
   const footerNote = isCurrentYear && benefit.availableNow === null ? benefit.availabilityNote
     : benefit.claimedElsewhereYear ? `Credit received in ${benefit.claimedElsewhereYear}` : undefined;
 
@@ -31,15 +37,27 @@ function BenefitCardComponent({ benefit, onToggleEnrollment }: BenefitCardProps)
     : 'border-l-emerald-500';
 
   return (
-    <div className={`benefit-card grid grid-rows-subgrid row-span-3 mb-4 ${enrollmentClass}`}>
-      <div className="benefit-card-header grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-1 mb-2">
-        <h3 className="font-semibold text-lg break-words">
-          {benefit.inferredAirline ? (
-            <Tooltip inline content={`Airline inferred from ${benefit.inferredAirline.creditCount} airline-fee credit(s) in ${selectedYear}. Latest credit: ${formatDate(benefit.inferredAirline.latestCreditDate)}. Uses airline names in credits or same-amount airline charges within the preceding 14 days. This does not confirm the current selection in your Amex account.`}>
-              <span>{benefit.name} ({benefit.inferredAirline.name})</span>
-            </Tooltip>
-          ) : benefit.name}
-        </h3>
+    <div className={`benefit-card grid grid-rows-subgrid row-span-3 mb-4 ${enrollmentClass}${benefit.ignored ? ' opacity-50' : ''}`}>
+      <div className="benefit-card-header grid grid-cols-[minmax(0,1fr)_auto] items-start content-start gap-x-3 gap-y-1 mb-2">
+        <div className="group flex items-center gap-2 min-w-0">
+          <h3 className="font-semibold text-lg break-words min-w-0">
+            {benefit.inferredAirline ? (
+              <Tooltip inline content={`Airline inferred from ${benefit.inferredAirline.creditCount} airline-fee credit(s) in ${selectedYear}. Latest credit: ${formatDate(benefit.inferredAirline.latestCreditDate)}. Uses airline names in credits or same-amount airline charges within the preceding 14 days. This does not confirm the current selection in your Amex account.`}>
+                <span>{benefit.name} ({benefit.inferredAirline.name})</span>
+              </Tooltip>
+            ) : benefit.name}
+          </h3>
+          <Tooltip inline content={benefit.ignored ? 'Click to show this benefit again' : 'Click to hide this benefit'}>
+            <button
+              type="button"
+              onClick={() => onToggleVisibility(benefit.id)}
+              aria-label={`${benefit.ignored ? 'Show' : 'Hide'} ${benefit.name}`}
+              className="benefit-hide-button"
+            >
+              <EyeIcon off={benefit.ignored} />
+            </button>
+          </Tooltip>
+        </div>
         <div className="benefit-card-badges flex items-center justify-end gap-2 whitespace-nowrap">
           {benefit.enrollmentRequired && isCurrentYear && benefit.status !== 'unavailable' ? (
             benefit.autoEnrolledAt ? (
@@ -62,7 +80,20 @@ function BenefitCardComponent({ benefit, onToggleEnrollment }: BenefitCardProps)
           ) : null}
           <StatusBadge status={benefit.status} />
         </div>
-        <p className="col-span-2 text-slate-400 text-sm">{benefit.shortDescription}</p>
+        <p className="col-span-2 text-slate-400 text-sm">
+          {benefit.shortDescription}{' '}
+          {hasDetails && (
+            <button
+              type="button"
+              onClick={() => setShowDetails(!showDetails)}
+              aria-expanded={showDetails}
+              aria-label={`Details for ${benefit.name}`}
+              className="text-blue-400 hover:text-blue-300 whitespace-nowrap"
+            >
+              Details <span aria-hidden="true">{showDetails ? '▴' : '▾'}</span>
+            </button>
+          )}
+        </p>
       </div>
 
       <div>
@@ -79,9 +110,6 @@ function BenefitCardComponent({ benefit, onToggleEnrollment }: BenefitCardProps)
       </div>
       <div>
         {footerNote && <p className="text-xs text-slate-400 mt-2">{footerNote}</p>}
-        {benefit.manualEntry && (
-          <button type="button" onClick={onOpenManualEntries} className="text-xs text-slate-400 underline hover:text-slate-200 mt-2">Entered manually</button>
-        )}
         {benefit.resetBasis === 'anniversary' && (
           <label className="flex flex-wrap items-center gap-2 mt-3 text-xs text-slate-400">
             Travel credit reset date
@@ -94,6 +122,7 @@ function BenefitCardComponent({ benefit, onToggleEnrollment }: BenefitCardProps)
             />
           </label>
         )}
+        {hasDetails && showDetails && <BenefitDetails restrictions={benefit.restrictions ?? []} hacks={benefit.hacks ?? []} />}
       </div>
     </div>
   );

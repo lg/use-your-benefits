@@ -10,12 +10,8 @@ export function ManualEntriesTab({ benefits }: { benefits: Benefit[] }) {
 
   return (
     <div>
-      <h3 className="font-semibold">Benefits used in {selectedYear}</h3>
-      <p className="text-slate-400 text-sm mt-1">
-        Card statements do not show these benefits. Enter the dollars used each month, or 0 if none was used. Past months left blank are not counted. To enter another year, select it on the dashboard first.
-      </p>
-      <p className="text-slate-300 text-sm mt-2 mb-4">
-        Recommended: have your AI agent fill these out, using connectors to these services or to the email account that gets their receipts.
+      <p className="text-slate-400 text-sm mb-4">
+        Dollars used per month in {selectedYear}. Leave a month blank if unknown. Tip: have your AI agent fill these out using connectors to these services.
       </p>
       <div className="border border-slate-700 rounded-lg divide-y divide-slate-700">
         {manualBenefits.map(benefit => (

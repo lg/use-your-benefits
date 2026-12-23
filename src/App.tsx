@@ -2,6 +2,7 @@ import { useState, useCallback, useEffect, useMemo, lazy, Suspense } from 'react
 import type { CreditCard, Benefit, BenefitDefinition, CardSettings, Stats, StoredTransaction } from '@lib/types';
 import { calculateStats } from '@lib/utils';
 import { Dashboard } from './pages/Dashboard';
+import { EyeIcon } from './components/EyeIcon';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { BenefitsProvider } from './context/BenefitsContext';
 import * as benefitsService from './services/benefits';
@@ -24,7 +25,7 @@ function App() {
   const [error, setError] = useState<string | null>(null);
   const [updateError, setUpdateError] = useState<string | null>(null);
   const [transactionsModalOpen, setTransactionsModalOpen] = useState(false);
-  const [transactionsTab, setTransactionsTab] = useState<string | null>(null);
+  const [showHidden, setShowHidden] = useState(false);
   const [transactionVersion, setTransactionVersion] = useState(0);
 
   const refreshBenefits = useCallback(async (year: number, signal?: AbortSignal) => {
@@ -127,11 +128,6 @@ function App() {
     await refreshBenefits(selectedYear);
   }, [selectedYear, refreshBenefits]);
 
-  const handleOpenManualEntries = useCallback(() => {
-    setTransactionsTab('manual');
-    setTransactionsModalOpen(true);
-  }, []);
-
   // Build card transaction status for UI
   // transactionVersion triggers recomputation when transactions change
   const cardTransactionStatus = useMemo(() => {
@@ -162,6 +158,8 @@ function App() {
       update();
     }
   }, [selectedYear]);
+  const hiddenCount = allBenefits.length - benefits.length;
+
   const benefitsContextValue = useMemo(() => ({
     definitions,
     selectedYear,
@@ -170,10 +168,9 @@ function App() {
     onAnnualResetDateChange: handleAnnualResetDateChange,
     onCardSettingsChange: handleCardSettingsChange,
     onManualUsageChange: handleManualUsageChange,
-    onOpenManualEntries: handleOpenManualEntries,
     cardSettings: userData.cardSettings ?? {},
   }), [definitions, selectedYear, handleToggleEnrollment, handleToggleVisibility,
-    handleAnnualResetDateChange, handleCardSettingsChange, handleManualUsageChange, handleOpenManualEntries, userData.cardSettings]);
+    handleAnnualResetDateChange, handleCardSettingsChange, handleManualUsageChange, userData.cardSettings]);
 
   if (error) {
     return (
@@ -254,6 +251,17 @@ function App() {
               </div>
             </div>
             <div className="flex items-center gap-2">
+              {hiddenCount > 0 && (
+                <button
+                  onClick={() => setShowHidden(show => !show)}
+                  aria-pressed={showHidden}
+                  className={`flex items-center gap-2 p-2 hover:bg-slate-700 rounded-lg text-sm transition-colors ${showHidden ? 'text-white' : 'text-slate-400 hover:text-white'}`}
+                  type="button"
+                >
+                  <EyeIcon off={!showHidden} size={20} />
+                  {showHidden ? 'Hide' : 'Show'} hidden ({hiddenCount})
+                </button>
+              )}
               {/* README/Book icon */}
               <a
                 href="readme.html"
@@ -289,7 +297,7 @@ function App() {
         >
           <ErrorBoundary>
             <Dashboard
-              benefits={benefits}
+              benefits={showHidden ? allBenefits : benefits}
               cards={cards}
               allBenefits={allBenefits}
               stats={stats}
@@ -300,8 +308,6 @@ function App() {
           <Suspense fallback={null}>
             <TransactionsModal
               isOpen={transactionsModalOpen}
-              selectedTab={transactionsTab}
-              onSelectTab={setTransactionsTab}
               cards={cards}
               benefits={allBenefits}
               definitions={definitions}

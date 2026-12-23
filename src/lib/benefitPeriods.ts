@@ -182,15 +182,15 @@ export function buildBenefitUsageSnapshot(definition: BenefitDefinition, userSta
       period.allowance = /tsa.*pre/i.test(latest.description) ? claimPolicy.tsaAllowance ?? claimPolicy.allowance : claimPolicy.allowance;
       const creditYear = new Date(latest.date).getUTCFullYear();
       if (creditYear !== year) claimedElsewhereYear = creditYear;
-      period.policyNote = `Credit received ${dateLabel(Date.parse(latest.date))}. Next eligible ${dateLabel(renewal!.getTime())}. ${displayPolicy.note ?? ''}`.trim();
+      period.policyNote = `Credit received ${dateLabel(Date.parse(latest.date))}. Next eligible ${dateLabel(renewal!.getTime())}.`;
     } else {
-      period.policyNote = displayPolicy.note ?? 'Eligibility is based on the credits in your imported history.';
+      period.policyNote = 'Eligibility is based on the credits in your imported history.';
     }
     periods = [period];
   } else if (definition.resetBasis === 'anniversary') {
     const period = userState.annualResetDate ? anniversaryPeriod(definition, policies, transactions, userState.annualResetDate, reference) : null;
     unknownAvailability = !period;
-    availabilityNote = period ? 'Availability uses your account anniversary period.' : 'Set the travel credit reset date shown by Chase to calculate availability.';
+    availabilityNote = period ? 'Availability uses your account anniversary period.' : 'Set the travel credit reset date.';
     periods = period ? [period] : [{ ...makePeriod(`${definition.id}-unknown`, yearStart, yearEnd, policies, transactions, reference),
       status: 'unavailable', isCurrent: false, availableNow: 0, unavailableReason: availabilityNote }];
   } else {

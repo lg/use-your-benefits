@@ -62,7 +62,7 @@ export function Dashboard({
   return (
     <div>
       {stats && (
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-3">
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-6">
           {summaryCards.map(({ label, value, valueClass }) => (
             <div key={label} className="bg-slate-800 rounded-lg p-4 border border-slate-700">
               <p className="text-slate-400 text-sm">{label}</p>
@@ -71,11 +71,6 @@ export function Dashboard({
           ))}
         </div>
       )}
-
-      {stats && <p className="text-xs text-slate-400 mb-6">
-        Still available uses current allowances, imported credits and manual entries. Completed means the 50% usage target was met.
-        {stats.unknownAvailabilityCount > 0 ? ' Chase travel credit is excluded until its reset date is set.' : ''}
-      </p>}
 
       {benefitsByCard.map(({ card, benefits: cardBenefits, allBenefits: cardAllBenefits }) => (
         cardBenefits.length > 0 && (

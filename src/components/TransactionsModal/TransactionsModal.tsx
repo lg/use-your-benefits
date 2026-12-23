@@ -42,8 +42,6 @@ const tabClass = (isSelected: boolean) =>
 
 interface TransactionsModalProps {
   isOpen: boolean;
-  selectedTab: string | null; // A card ID or MANUAL_TAB, defaults to the first card
-  onSelectTab: (tab: string) => void;
   cards: CreditCard[];
   benefits: Benefit[];
   definitions: BenefitDefinition[];
@@ -53,14 +51,14 @@ interface TransactionsModalProps {
 
 export function TransactionsModal({
   isOpen,
-  selectedTab,
-  onSelectTab,
   cards,
   benefits,
   definitions,
   onClose,
   onTransactionsUpdate,
 }: TransactionsModalProps) {
+  // A card ID or MANUAL_TAB, defaults to the first card
+  const [selectedTab, setSelectedTab] = useState<string | null>(null);
   const selectedCardId = selectedTab ?? cards[0]?.id ?? '';
   const [refreshKey, setRefreshKey] = useState(0);
   const [confirmState, setConfirmState] = useState<ConfirmState>('none');
@@ -117,9 +115,9 @@ export function TransactionsModal({
   }, []);
 
   const handleSelectTab = useCallback((tab: string) => {
-    onSelectTab(tab);
+    setSelectedTab(tab);
     setConfirmState('none');
-  }, [onSelectTab]);
+  }, []);
 
   const handleCancelDelete = useCallback(() => {
     setConfirmState('none');

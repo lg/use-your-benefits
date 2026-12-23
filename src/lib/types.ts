@@ -72,6 +72,12 @@ export interface BenefitPolicy {
   tsaAllowance?: number;
 }
 
+export interface BenefitHack {
+  text: string;
+  url: string;
+  until?: string; // Last day it works, YYYY-MM-DD
+}
+
 export interface BenefitDefinition {
   id: string;
   cardId: string;
@@ -82,6 +88,8 @@ export interface BenefitDefinition {
   enrollmentRequired: boolean;
   manualEntry?: boolean; // Usage is typed in by month because statements do not show it
   resetBasis?: 'calendar' | 'anniversary';
+  restrictions?: string[];
+  hacks?: BenefitHack[];
   policies?: BenefitPolicy[];
 }
 

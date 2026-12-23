@@ -25,8 +25,8 @@
     {
       "id": "amex-hotel-credit",
       "cardId": "amex-platinum",
-      "name": "Hotel",
-      "shortDescription": "$300 each half-year for prepaid FHR or Hotel Collection bookings",
+      "name": "Lodging",
+      "shortDescription": "$300 each half-year for prepaid FHR, Hotel Collection or Airbnb Luxe bookings",
       "creditAmount": 600,
       "resetFrequency": "twice-yearly",
       "enrollmentRequired": false,
@@ -51,6 +51,51 @@
           ],
           "resetOnChange": true,
           "note": "The Hotel Collection requires at least two consecutive nights."
+        },
+        {
+          "startsOn": "2026-10-22",
+          "allowance": 300,
+          "resetFrequency": "twice-yearly",
+          "description": "$300 each half-year for prepaid FHR, Hotel Collection or Airbnb Luxe bookings",
+          "sourceUrls": [
+            "https://global.americanexpress.com/card-benefits/terms/platinum",
+            "https://thepointsguy.com/news/amex-platinum-airbnb-hotel-credit-changes"
+          ],
+          "note": "The Hotel Collection and Airbnb Luxe require at least two nights. Fine Hotels + Resorts also requires two nights from Jan 1, 2027."
+        },
+        {
+          "startsOn": "2027-01-01",
+          "allowance": 300,
+          "resetFrequency": "twice-yearly",
+          "description": "$300 each half-year for prepaid FHR, Hotel Collection or Airbnb Luxe bookings",
+          "sourceUrls": [
+            "https://global.americanexpress.com/card-benefits/terms/platinum",
+            "https://thepointsguy.com/news/amex-platinum-airbnb-hotel-credit-changes"
+          ],
+          "note": "All bookings require at least two nights."
+        }
+      ]
+    },
+    {
+      "id": "amex-airbnb-experiences",
+      "cardId": "amex-platinum",
+      "name": "Airbnb Experiences",
+      "shortDescription": "$250 annually after booking a prepaid Airbnb Luxe stay",
+      "creditAmount": 250,
+      "resetFrequency": "annual",
+      "enrollmentRequired": false,
+      "requiresUnlock": true,
+      "policies": [
+        {
+          "startsOn": "2026-10-22",
+          "allowance": 250,
+          "resetFrequency": "annual",
+          "description": "$250 annually after booking a prepaid Airbnb Luxe stay",
+          "sourceUrls": [
+            "https://global.americanexpress.com/card-benefits/terms/platinum",
+            "https://thepointsguy.com/news/amex-platinum-airbnb-hotel-credit-changes"
+          ],
+          "note": "Book a prepaid Airbnb Luxe stay through Amex Travel each year to unlock this credit."
         }
       ]
     },
@@ -477,8 +522,8 @@
       "id": "csr-doordash",
       "cardId": "chase-sapphire-reserve",
       "name": "DoorDash",
-      "shortDescription": "$25 monthly in DoorDash promos",
-      "creditAmount": 300,
+      "shortDescription": "$35 monthly in DoorDash promos",
+      "creditAmount": 420,
       "resetFrequency": "monthly",
       "enrollmentRequired": true,
       "unsupported": true,
@@ -510,8 +555,20 @@
             "https://media.chase.com/news/chase-doordash-benefits",
             "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
           ],
-          "endsOn": "2027-12-31",
           "note": "One $5 restaurant promo and two $10 non-restaurant promos. Requires DashPass activation."
+        },
+        {
+          "startsOn": "2026-10-01",
+          "allowance": 35,
+          "resetFrequency": "monthly",
+          "description": "$35 monthly in DoorDash promos",
+          "sourceUrls": [
+            "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
+            "https://www.chase.com/digital/resources/terms-of-use/csr-doordash",
+            "https://thepointsparty.com/articles/chase-sapphire-reserve-doordash-15-monthly-credit"
+          ],
+          "endsOn": "2029-12-31",
+          "note": "One $15 promo on any qualifying order and two $10 non-restaurant promos. Requires DashPass activation."
         }
       ]
     },

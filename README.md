@@ -33,13 +33,14 @@ The prompts include the export settings for Chase or Amex, request all available
 
 ## Supported Benefits
 
-Amounts below reflect the 2026 policies. The app uses dated definitions for historical views and shows unavailable periods in gray. Hover over a period for its allowance, effective dates, and credit details.
+Amounts below reflect the policies as of December 2026. The app uses dated definitions for historical views and shows unavailable periods in gray. Hover over a period for its allowance, effective dates, and credit details.
 
 ### American Express Platinum
 
 | Benefit | Annual Value | Reset Frequency | Enrollment Required |
 |---------|--------------|-----------------|---------------------|
-| Hotel | $600 | Twice-yearly ($300 each) | No |
+| Lodging | $600 | Twice-yearly ($300 each) | No |
+| Airbnb Experiences | $250 after an Airbnb Luxe booking | Annual | No |
 | Uber One | $120 | Annual | No |
 | Airline Fee | $200 | Annual | Yes |
 | CLEAR Plus | $219 from July 1, 2026 | Annual, previously $209 | No |
@@ -59,7 +60,7 @@ Amounts below reflect the 2026 policies. The app uses dated definitions for hist
 | The Edit Hotel | $500 | Annual, up to $250 per qualifying stay | No |
 | Select Hotels | $250 in 2026 | Available only during 2026 | No |
 | Exclusive Tables Dining | $300 | Twice-yearly ($150 each) | No |
-| DoorDash | $300 | Monthly ($25/mo) | Yes |
+| DoorDash | $420 | Monthly ($35/mo, previously $25) | Yes |
 | Lyft | $120 | Monthly ($10/mo) | Yes |
 | Peloton | $120 | Monthly ($10/mo) | Yes |
 | StubHub/viagogo | $300 | Twice-yearly ($150 each) | Yes |
@@ -70,6 +71,8 @@ Amounts below reflect the 2026 policies. The app uses dated definitions for hist
 - **Completed** means at least 50% of a period's allowance was used. Any unused dollars remain available until the period ends.
 - **Airline Fee** can show an inferred airline from a reimbursement's description or a same-amount airline charge in the preceding 14 days. Detection uses only the selected year's credits and leaves conflicting evidence unresolved. The hint does not confirm the selection in your Amex account.
 - **Uber Cash** is excluded from all calculations. **DoorDash** and **Lyft** usage cannot currently be read from a card statement.
+- **Airbnb Experiences** requires a prepaid Airbnb Luxe booking through Amex Travel each year. It stays out of the totals until a credit is received in the selected year.
+- **Annual fees** carry the latest known fee forward until a new one is added to `annualFeeByYear`.
 - **Global Entry/TSA PreCheck** retains its four-year eligibility cycle across years, while a reimbursement contributes to used value only in the year received. A covered cycle does not add another annual allowance. Amex's current limits are $120 for Global Entry or up to $85 for TSA PreCheck. Eligibility depends on having the earlier credit in imported history.
 - Set the **Travel credit reset date** shown by Chase in the Travel benefit card. Until that date is provided, the summary shows a `+` and leaves the unknown travel allowance out of Still available.
 - Chase's **Manage benefits** menu has a **2025 benefit rollout** setting. The default is October 26 for existing cardholders who applied before June 23, 2025. Select June 23 for the new-card rollout.
@@ -80,7 +83,7 @@ Each benefit in `public/benefits.json` has a `policies` array. A policy gives it
 
 Changes within an existing period, such as CLEAR's annual cap increase, preserve credits already used in that period. Set `resetOnChange: true` when a new policy explicitly opens a separate allowance, as the September 2025 Amex hotel refresh did. Calendar periods remain visible when unavailable and do not count as missed. Chase Travel uses `resetBasis: "anniversary"` and the reset date stored locally for that account.
 
-The latest definitions were checked on September 6, 2026 against [Amex's current terms](https://global.americanexpress.com/card-benefits/terms/platinum), [the 2025 Amex refresh](https://ir.americanexpress.com/news/investor-relations-news/investor-relations-news-details/2025/Theres-Nothing-Like-Platinum-American-Express-Unveils-Updated-U-S--Consumer-and-Business-Platinum-Cards-Each-with-Over-3500-in-Annual-Value/default.aspx), and [Chase's current terms](https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve). Individual policies include their supporting sources.
+The latest definitions were checked on December 23, 2026 against [Amex's current terms](https://global.americanexpress.com/card-benefits/terms/platinum), [the 2025 Amex refresh](https://ir.americanexpress.com/news/investor-relations-news/investor-relations-news-details/2025/Theres-Nothing-Like-Platinum-American-Express-Unveils-Updated-U-S--Consumer-and-Business-Platinum-Cards-Each-with-Over-3500-in-Annual-Value/default.aspx), and [Chase's current terms](https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve). Individual policies include their supporting sources.
 
 ## Tech Stack
 

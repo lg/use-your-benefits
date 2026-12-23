@@ -200,6 +200,15 @@ export function buildBenefitUsageSnapshot(definition: BenefitDefinition, userSta
     }
   }
 
+  const locked = Boolean(definition.requiresUnlock) && yearTransactions.length === 0;
+  if (locked) {
+    for (const period of periods) {
+      period.status = 'unavailable';
+      period.availableNow = 0;
+      period.unavailableReason ??= 'Not counted until a credit is received this year.';
+    }
+  }
+
   const validPeriods = periods.filter(period => period.status !== 'unavailable');
   const currentPeriod = periods.find(period => period.isCurrent);
   const status: BenefitStatus = year < now.getUTCFullYear()
@@ -214,7 +223,7 @@ export function buildBenefitUsageSnapshot(definition: BenefitDefinition, userSta
   else if (!activePolicy && displayPolicy.start > reference) shortDescription = `Starts ${dateLabel(displayPolicy.start)}`;
   return {
     periods, currentUsed, status, yearTransactions, claimedElsewhereYear, creditAmount,
-    annualValue: definition.excludeFromTotals ? 0 : annualValue,
+    annualValue: definition.excludeFromTotals || locked ? 0 : annualValue,
     availableNow: definition.excludeFromTotals || !isCurrentYear ? 0 : unknownAvailability ? null
       : money(periods.reduce((sum, period) => sum + (period.availableNow ?? 0), 0)),
     availabilityNote, shortDescription, resetFrequency: displayPolicy.resetFrequency,

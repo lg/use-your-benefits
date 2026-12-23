@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import data from '../../public/benefits.json';
 import { buildBenefitUsageSnapshot } from './benefitPeriods';
-import { calculateStats } from './utils';
+import { calculateStats, getAnnualFee } from './utils';
 import { getMatchedCredits } from '../services/benefitMatcher';
 import type { Benefit, BenefitDefinition, CardSettings, StoredTransaction } from './types';
 
@@ -217,5 +217,40 @@ describe('Chase policy dates and account settings', () => {
     expect(result.availableNow).toBe(150);
     const renewed = snapshot('csr-travel-credit', transactions, new Date('2026-11-10T00:00:00Z'), 2026, { annualResetDate: '2026-11-10' });
     expect(renewed.availableNow).toBe(300);
+  });
+});
+
+describe('late 2026 and 2027 updates', () => {
+  const january = new Date('2027-01-15T12:00:00Z');
+
+  it('raises DoorDash promos to $35 from October 2026', () => {
+    expect(snapshot('csr-doordash').periods.map(period => period.allowance)).toEqual([...Array(9).fill(25), 35, 35, 35]);
+    expect(snapshot('csr-doordash', [], january).creditAmount).toBe(420);
+  });
+
+  it('keeps one lodging allowance per half-year through the rule changes', () => {
+    const result = snapshot('amex-hotel-credit', [credit('2026-08-01', 100)], new Date('2026-12-01T12:00:00Z'));
+    expect(result.periods.map(period => period.allowance)).toEqual([300, 300]);
+    expect(result.availableNow).toBe(200);
+    expect(snapshot('amex-hotel-credit', [], january).periods[0].policyNote).toBe('All bookings require at least two nights.');
+  });
+
+  it('leaves Airbnb Experiences out of the totals until a credit is received that year', () => {
+    const locked = snapshot('amex-airbnb-experiences', [credit('2026-11-01', 100)], january);
+    expect([locked.status, locked.availableNow, locked.annualValue]).toEqual(['unavailable', 0, 0]);
+    const unlocked = snapshot('amex-airbnb-experiences', [credit('2027-01-10', 100)], january);
+    expect([unlocked.availableNow, unlocked.annualValue]).toEqual([150, 250]);
+  });
+
+  it('matches lodging and Airbnb Experiences credits', () => {
+    const match = (description: string) => getMatchedCredits([credit('2026-12-01', -50, description)], 'amex-platinum', definitions)[0]?.benefitId;
+    expect(match('Platinum Lodging Credit')).toBe('amex-hotel-credit');
+    expect(match('Platinum Hotel Credit')).toBe('amex-hotel-credit');
+    expect(match('Platinum Airbnb Experiences Credit')).toBe('amex-airbnb-experiences');
+  });
+
+  it('carries the latest known annual fee forward', () => {
+    const card = { id: 'card', name: 'Card', color: '', annualFeeByYear: { '2025': 550, '2026': 795 } };
+    expect([2024, 2025, 2026, 2028].map(year => getAnnualFee(card, year))).toEqual([0, 550, 795, 795]);
   });
 });

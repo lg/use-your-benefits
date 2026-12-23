@@ -82,6 +82,7 @@ export interface BenefitDefinition {
   enrollmentRequired: boolean;
   unsupported?: boolean;
   excludeFromTotals?: boolean;
+  requiresUnlock?: boolean; // Not counted in a year until a credit is received
   resetBasis?: 'calendar' | 'anniversary';
   policies?: BenefitPolicy[];
 }

@@ -49,7 +49,7 @@ test('infers an airline from a credited purchase only in the matching year', asy
   await page.reload();
   const airline = page.locator('.benefit-card', { hasText: 'Airline Fee' });
   await expect(airline.getByRole('heading', { name: 'Airline Fee (United Airlines)', exact: true })).toBeVisible();
-  const adjacentBar = await page.locator('.benefit-card', { hasText: 'Uber One' }).locator('.progress-bar').boundingBox();
+  const adjacentBar = await page.locator('.benefit-card', { hasText: 'CLEAR Plus' }).locator('.progress-bar').boundingBox();
   const airlineBar = await airline.locator('.progress-bar').boundingBox();
   expect(airlineBar!.y).toBeCloseTo(adjacentBar!.y, 0);
   await airline.getByRole('heading', { name: 'Airline Fee (United Airlines)', exact: true }).hover();
@@ -104,4 +104,15 @@ test('Chase rollout setting changes historical allowances and persists', async (
   await page.reload();
   await page.getByRole('button', { name: '2025', exact: true }).click();
   await expect(dining.getByText('$0 / $300', { exact: true })).toBeVisible();
+});
+
+test('opens on the new year in January 2027 and keeps earlier years', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2027-01-15T12:00:00Z'));
+  await page.reload();
+  await expect(page.getByText('$895/year annual fee in 2027')).toBeVisible();
+  for (const year of ['2024', '2025', '2026', '2027']) await expect(page.getByRole('button', { name: year, exact: true })).toBeVisible();
+  const airbnb = page.locator('.benefit-card', { hasText: 'Airbnb Experiences' });
+  await expect(airbnb.locator('.badge-status-unavailable')).toBeVisible();
+  await airbnb.locator('.progress-segment').hover({ position: { x: 200, y: 12 } });
+  await expect(page.getByRole('tooltip')).toContainText('Not counted until a credit is received this year.');
 });

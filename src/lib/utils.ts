@@ -73,7 +73,9 @@ export function buildProgressSegments(benefit: Benefit): ProgressSegment[] {
 }
 
 export function getAnnualFee(card: CreditCard, year: number): number {
-  return card.annualFeeByYear[year.toString()] ?? 0;
+  // Carry the latest known fee forward until a new one is added.
+  const feeYear = Math.max(...Object.keys(card.annualFeeByYear).map(Number).filter(known => known <= year));
+  return card.annualFeeByYear[feeYear] ?? 0;
 }
 
 export function getTotalAnnualFee(cards: CreditCard[], year: number): number {

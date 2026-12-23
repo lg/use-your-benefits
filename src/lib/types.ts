@@ -81,7 +81,6 @@ export interface BenefitDefinition {
   resetFrequency: ResetFrequency;
   enrollmentRequired: boolean;
   manualEntry?: boolean; // Usage is typed in by month because statements do not show it
-  requiresUnlock?: boolean; // Not counted in a year until a credit is received
   resetBasis?: 'calendar' | 'anniversary';
   policies?: BenefitPolicy[];
 }

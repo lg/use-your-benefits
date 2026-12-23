@@ -84,7 +84,6 @@
       "creditAmount": 250,
       "resetFrequency": "annual",
       "enrollmentRequired": false,
-      "requiresUnlock": true,
       "policies": [
         {
           "startsOn": "2026-10-22",

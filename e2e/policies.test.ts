@@ -112,9 +112,9 @@ test('opens on the new year in January 2027 and keeps earlier years', async ({ p
   await expect(page.getByText('$895/year annual fee in 2027')).toBeVisible();
   for (const year of ['2024', '2025', '2026', '2027']) await expect(page.getByRole('button', { name: year, exact: true })).toBeVisible();
   const airbnb = page.locator('.benefit-card', { hasText: 'Airbnb Experiences' });
-  await expect(airbnb.locator('.badge-status-unavailable')).toBeVisible();
+  await expect(airbnb.locator('.badge-status-pending')).toBeVisible();
   await airbnb.locator('.progress-segment').hover({ position: { x: 200, y: 12 } });
-  await expect(page.getByRole('tooltip')).toContainText('Not counted until a credit is received this year.');
+  await expect(page.getByRole('tooltip')).toContainText('Book a prepaid Airbnb Luxe stay');
 });
 
 test('moves a passed travel reset date forward when the app opens', async ({ page }) => {

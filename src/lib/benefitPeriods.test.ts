@@ -253,11 +253,11 @@ describe('late 2026 and 2027 updates', () => {
     expect(snapshot('amex-hotel-credit', [], january).periods[0].policyNote).toBe('All bookings require at least two nights.');
   });
 
-  it('leaves Airbnb Experiences out of the totals until a credit is received that year', () => {
-    const locked = snapshot('amex-airbnb-experiences', [credit('2026-11-01', 100)], january);
-    expect([locked.status, locked.availableNow, locked.annualValue]).toEqual(['unavailable', 0, 0]);
-    const unlocked = snapshot('amex-airbnb-experiences', [credit('2027-01-10', 100)], january);
-    expect([unlocked.availableNow, unlocked.annualValue]).toEqual([150, 250]);
+  it('counts Airbnb Experiences as unused until a credit is received', () => {
+    const unused = snapshot('amex-airbnb-experiences', [credit('2026-11-01', 100)], january);
+    expect([unused.status, unused.availableNow, unused.annualValue]).toEqual(['pending', 250, 250]);
+    expect(unused.periods[0].policyNote).toContain('Book a prepaid Airbnb Luxe stay');
+    expect(snapshot('amex-airbnb-experiences', [credit('2027-01-10', 100)], january).availableNow).toBe(150);
   });
 
   it('matches lodging and Airbnb Experiences credits', () => {
